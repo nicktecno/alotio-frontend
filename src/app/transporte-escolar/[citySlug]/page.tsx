@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ],
     alternates: { canonical: `${siteUrl}/transporte-escolar/${city.slug}` },
     robots: {
-      index: true,
+      index: total > 0,
       follow: true,
     },
     openGraph: {
@@ -266,6 +266,114 @@ export default async function TransporteEscolarCidadePage({ params }: Props) {
             .
           </p>
         )}
+
+        {/* Guia Editorial de Regulamentação e Contratação na Cidade */}
+        <section className="mt-12 space-y-8 border-t border-gray-200 pt-10">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm space-y-5">
+            <h2 className="font-heading text-2xl font-bold text-primary-900">
+              Como contratar transporte escolar seguro em {city.name} ({city.state.uf})
+            </h2>
+            <p className="text-gray-700 leading-relaxed">
+              A contratação de uma <strong>van escolar</strong> ou <strong>condutor escolar</strong> em{' '}
+              <strong>{city.name}</strong> exige atenção às normas de segurança estabelecidas pelo Código de
+              Trânsito Brasileiro (Arts. 136 a 139 do CTB), pelo CONTRAN e pelo órgão municipal de trânsito
+              de {city.name} e do DETRAN-{city.state.uf}. Todo veículo destinado à condução coletiva de escolares
+              precisa passar por inspeções semestrais obrigatórias para verificação de itens mecânicos, elétricos
+              e equipamentos de segurança.
+            </p>
+
+            <div className="grid gap-5 sm:grid-cols-2 pt-2">
+              <div className="rounded-xl bg-blue-50/60 border border-blue-100 p-5">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">
+                  📋 Checklist obrigatório do veículo (Art. 136 CTB)
+                </h3>
+                <ul className="list-disc list-inside space-y-1.5 text-sm text-gray-700">
+                  <li>Registro como veículo de passageiros e autorização municipal (alvará/prefixo visível).</li>
+                  <li>Pintura de faixa horizontal amarela de 40 cm de largura com o dístico <strong>ESCOLAR</strong>.</li>
+                  <li>Cintos de segurança em número igual à lotação oficial aprovada na vistoria.</li>
+                  <li>Equipamento registrador instantâneo inalterável de velocidade e tempo (tacógrafo).</li>
+                  <li>Lanternas de luz branca, fosca ou amarela nas extremidades superiores dianteiras e vermelhas na traseira.</li>
+                </ul>
+              </div>
+
+              <div className="rounded-xl bg-emerald-50/60 border border-emerald-100 p-5">
+                <h3 className="font-heading font-bold text-emerald-950 mb-2">
+                  👨‍✈️ Requisitos legais do condutor (Art. 138 CTB)
+                </h3>
+                <ul className="list-disc list-inside space-y-1.5 text-sm text-gray-700">
+                  <li>Idade superior a 21 (vinte e um) anos completos.</li>
+                  <li>Carteira Nacional de Habilitação (CNH) na categoria <strong>D</strong> ou <strong>E</strong> com EAR.</li>
+                  <li>Aprovação em curso especializado para transporte de escolares homologado pelo DETRAN-{city.state.uf}.</li>
+                  <li>Não ter cometido mais de uma infração gravíssima nos últimos 12 meses.</li>
+                  <li>Apresentação de certidões negativas de antecedentes criminais atualizadas.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="pt-2 space-y-3">
+              <h3 className="font-heading text-lg font-bold text-gray-900">
+                Perguntas Frequentes sobre Van Escolar em {city.name}
+              </h3>
+              <div className="space-y-3 text-sm text-gray-700">
+                <div className="rounded-xl border border-gray-200 p-4">
+                  <p className="font-bold text-gray-900 mb-1">
+                    1. Como verificar se uma van escolar é credenciada em {city.name}?
+                  </p>
+                  <p className="text-gray-600 leading-relaxed">
+                    Solicite ao transportador o número do seu <strong>prefixo municipal</strong> (informado no perfil
+                    de cada motorista aqui no Alô Tio) e confira o selo de vistoria semestral fixado no para-brisa do
+                    veículo, além da credencial de condutor emitida pela prefeitura de {city.name} ou DETRAN-{city.state.uf}.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-gray-200 p-4">
+                  <p className="font-bold text-gray-900 mb-1">
+                    2. Como funciona o pagamento das mensalidades e meses de férias?
+                  </p>
+                  <p className="text-gray-600 leading-relaxed">
+                    O transporte escolar privado funciona sob regime de reserva anual ou semestral de vaga. Na maioria
+                    dos contratos em {city.name}, o valor anual do serviço é dividido em 12 parcelas mensais iguais
+                    (incluindo janeiro, julho e dezembro). Certifique-se de registrar todas as condições em um{' '}
+                    <Link href="/guias/contrato-transporte-escolar-clausulas-direitos" className="text-primary font-semibold hover:underline">
+                      contrato de transporte escolar escrito
+                    </Link>
+                    .
+                  </p>
+                </div>
+                <div className="rounded-xl border border-gray-200 p-4">
+                  <p className="font-bold text-gray-900 mb-1">
+                    3. Crianças pequenas precisam de cadeirinha ou monitor na van escolar?
+                  </p>
+                  <p className="text-gray-600 leading-relaxed">
+                    A presença de monitor(a) acompanhante e dispositivos de retenção adequados à faixa etária trazem
+                    segurança essencial no embarque e desembarque em {city.name}. Nos perfis do Alô Tio você pode
+                    verificar quais veículos contam com monitor de crianças, ar-condicionado e TV.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-4 border-t border-gray-100">
+              <Link
+                href="/guias/como-escolher-transporte-escolar-seguro"
+                className="text-sm font-semibold text-primary hover:underline"
+              >
+                📖 Guia: Como escolher transporte escolar seguro →
+              </Link>
+              <Link
+                href="/guias/exigencias-legais-van-escolar-ctb"
+                className="text-sm font-semibold text-primary hover:underline"
+              >
+                ⚖️ Exigências do CTB para Vans Escolares →
+              </Link>
+              <Link
+                href="/sindicatos"
+                className="text-sm font-semibold text-primary hover:underline"
+              >
+                🏛️ Sindicatos e Associações em {city.state.uf} →
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>

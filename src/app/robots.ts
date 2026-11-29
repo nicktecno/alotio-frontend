@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
           '/api/',
           '/tios?*',
           '/contrato/',
+          '/fatura/',
           '/login',
           '/cadastro',
           '/cadastro-pai',

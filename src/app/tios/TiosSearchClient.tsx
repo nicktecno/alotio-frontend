@@ -431,10 +431,91 @@ export default function TiosSearchClient({
 
         {/* Prompt */}
         {!hasSearched && !loading && (
-          <div className="text-center py-16">
-            <div className="text-5xl mb-4">🏫</div>
-            <p className="text-gray-500 text-lg">Selecione uma escola para encontrar os transportadores.</p>
-            <p className="text-gray-400 mt-2">Escolha o estado, cidade e escola acima.</p>
+          <div className="space-y-10">
+            <div className="text-center py-10 bg-white rounded-2xl border border-gray-200 px-4">
+              <div className="text-5xl mb-3">🏫</div>
+              <p className="text-gray-800 font-semibold text-lg">
+                Selecione uma escola acima para encontrar os transportadores da sua região
+              </p>
+              <p className="text-gray-500 text-sm mt-1 max-w-xl mx-auto">
+                Escolha o estado, a cidade e a escola do seu filho(a) ou utilize o botão &ldquo;Usar minha localização&rdquo; para preencher automaticamente sua cidade.
+              </p>
+            </div>
+
+            {/* Conteúdo Editorial Indexável sobre Busca e Contratação de Transporte Escolar */}
+            <section className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 space-y-6">
+              <div>
+                <h2 className="font-heading text-2xl font-bold text-primary-900 mb-3">
+                  Como funciona a busca de transporte escolar no Alô Tio
+                </h2>
+                <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
+                  O <strong>Alô Tio</strong> é o portal brasileiro dedicado a conectar pais e responsáveis a
+                  condutores de <strong>transporte escolar</strong> (conhecidos como <em>tios e tias da van escolar</em>)
+                  que atuam de forma regularizada em suas cidades. Ao contrário de listas telefônicas genéricas, nossa
+                  busca é estruturada diretamente pelas <strong>escolas atendidas</strong> e pelos{' '}
+                  <strong>bairros de embarque</strong>, permitindo identificar rapidamente quais profissionais fazem o
+                  trajeto exato da sua residência até o colégio do seu filho.
+                </p>
+              </div>
+
+              <div className="grid sm:grid-cols-3 gap-5">
+                <div className="bg-blue-50/50 border border-blue-100 rounded-xl p-5">
+                  <h3 className="font-heading font-bold text-primary-900 mb-2">
+                    1. Verifique o Prefixo Municipal
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    Todo veículo de transporte escolar legalizado possui um número de registro ou alvará municipal
+                    (prefixo) emitido pela prefeitura ou órgão de trânsito local (como DTP, BHTrans, URBS, EPTC ou
+                    DETRAN estadual), além de passar por vistoria mecânica e de segurança a cada 6 meses.
+                  </p>
+                </div>
+                <div className="bg-emerald-50/50 border border-emerald-100 rounded-xl p-5">
+                  <h3 className="font-heading font-bold text-emerald-950 mb-2">
+                    2. Avalie Estrutura e Monitoria
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    Nos perfis cadastrados você confere fotos reais da van, quantidade de vagas disponíveis por turno
+                    (manhã, tarde ou noite) e diferenciais importantes como presença de monitor(a) de crianças,
+                    ar-condicionado, TV e avaliações verificadas de outras famílias.
+                  </p>
+                </div>
+                <div className="bg-amber-50/50 border border-amber-100 rounded-xl p-5">
+                  <h3 className="font-heading font-bold text-amber-950 mb-2">
+                    3. Exija Contrato Escrito
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    Antes de iniciar o transporte, formalize um contrato escrito com o transportador definindo valor
+                    da mensalidade, regras para os meses de férias escolares, horários de embarque, protocolo de
+                    entrega na portaria da escola e canais de emergência.
+                  </p>
+                </div>
+              </div>
+
+              <div className="border-t border-gray-100 pt-5 flex flex-wrap items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <h3 className="font-heading font-bold text-gray-900 text-base">
+                    Precisa de ajuda para escolher ou calcular custos?
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600">
+                    Consulte nossos guias gratuitos sobre legislação do CTB, segurança infantil e contratos escolares.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/guias"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary-50 px-4 py-2 text-xs sm:text-sm font-semibold text-primary hover:bg-primary-100 transition"
+                  >
+                    📚 Ler Guias & Legislação
+                  </Link>
+                  <Link
+                    href="/transporte-escolar"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-xs sm:text-sm font-semibold text-gray-700 hover:bg-gray-50 transition"
+                  >
+                    🗺️ Ver Cidades Atendidas
+                  </Link>
+                </div>
+              </div>
+            </section>
           </div>
         )}
 

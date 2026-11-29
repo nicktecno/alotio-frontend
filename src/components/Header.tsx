@@ -94,6 +94,28 @@ export default function Header() {
             </Link>
 
             <Link
+              href="/guias"
+              className={`px-3 py-1.5 rounded-lg text-sm transition ${
+                pathname === '/guias' || pathname.startsWith('/guias/')
+                  ? 'bg-primary-800/80 text-white font-semibold'
+                  : 'text-primary-100 hover:text-white hover:bg-primary-600/50 font-medium'
+              }`}
+            >
+              Guias & Legislação
+            </Link>
+
+            <Link
+              href="/ferramentas/calculadora-mensalidade"
+              className={`px-3 py-1.5 rounded-lg text-sm transition ${
+                pathname.startsWith('/ferramentas')
+                  ? 'bg-primary-800/80 text-white font-semibold'
+                  : 'text-primary-100 hover:text-white hover:bg-primary-600/50 font-medium'
+              }`}
+            >
+              Calculadora
+            </Link>
+
+            <Link
               href="/seguro"
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition ${
                 pathname === '/seguro'
@@ -217,6 +239,22 @@ export default function Header() {
           >
             <span className="text-lg">🏛️</span>
             <span>Sindicatos & Associações</span>
+          </Link>
+          <Link
+            href="/guias"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
+          >
+            <span className="text-lg">📚</span>
+            <span>Guias & Legislação</span>
+          </Link>
+          <Link
+            href="/ferramentas/calculadora-mensalidade"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
+          >
+            <span className="text-lg">🧮</span>
+            <span>Calculadora de Custos</span>
           </Link>
           <Link
             href="/seguro"

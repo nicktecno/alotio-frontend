@@ -109,6 +109,56 @@ export default async function TransporteEscolarHubPage() {
         {cities.length === 0 && (
           <p className="text-gray-500">Não foi possível carregar as cidades agora. Tente a busca em /tios.</p>
         )}
+
+        {/* Guia Editorial Completo no Hub de Transporte Escolar */}
+        <section className="mt-14 space-y-6 border-t border-gray-200 pt-10">
+          <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-5">
+            <h2 className="font-heading text-2xl font-bold text-primary-900">
+              Guia Nacional de Transporte Escolar: Segurança, Legislação e Direitos das Famílias
+            </h2>
+            <p className="text-gray-700 leading-relaxed">
+              O transporte escolar no Brasil é uma atividade rigorosamente regulamentada pelos Artigos 136 a 139 do
+              Código de Trânsito Brasileiro (Lei nº 9.503/1997), pelas Resoluções do CONTRAN e pelas secretarias
+              municipais de mobilidade urbana. O objetivo do <strong>Alô Tio</strong> é conectar pais, mães e
+              responsáveis a transportadores autônomos e empresas de transporte escolar regularizados, oferecendo
+              transparência sobre o prefixo do veículo, escolas atendidas, bairros cobertos e avaliações de outras famílias.
+            </p>
+            <div className="grid sm:grid-cols-3 gap-5 pt-2">
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">1. Busca por Escola e Bairro</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Ao selecionar sua cidade acima ou acessar a busca principal, você filtra diretamente os motoristas
+                  que fazem a rota entre o seu bairro e o portão da escola do seu filho nos turnos da manhã, tarde ou noite.
+                </p>
+              </div>
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">2. Conferência de Credenciais</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Todo condutor cadastrado no Alô Tio informa seu número de registro ou prefixo municipal. Recomendamos
+                  sempre conferir o selo de vistoria semestral no para-brisa e realizar uma visita presencial à van.
+                </p>
+              </div>
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">3. Contrato e Contato Direto</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  A negociação é feita diretamente com o transportador pelo WhatsApp, sem taxas ou comissões para os
+                  pais. Utilize nossos guias jurídicos para assinar um contrato de transporte escolar claro e seguro.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-4 pt-3 text-sm font-semibold">
+              <Link href="/guias" className="text-primary hover:underline">
+                📚 Acessar Central de Guias e Legislação →
+              </Link>
+              <Link href="/ferramentas/calculadora-mensalidade" className="text-primary hover:underline">
+                🧮 Calculadora de Custos para Transportadores →
+              </Link>
+              <Link href="/sindicatos" className="text-primary hover:underline">
+                🏛️ Diretório Nacional de Sindicatos e Associações →
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>

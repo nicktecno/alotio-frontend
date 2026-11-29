@@ -16,7 +16,26 @@ export interface SindicatoContactItem extends ContactItem {
   senha?: string;
 }
 
-export const SINDICATOS_LIST: SindicatoContactItem[] = sindicatosJson as SindicatoContactItem[];
+export const SINDICATOS_ALL_LIST: SindicatoContactItem[] = sindicatosJson as SindicatoContactItem[];
+
+/**
+ * Filtra apenas sindicatos, associações e cooperativas com registro público verificado,
+ * excluindo placeholders genéricos gerados automaticamente (evita thin/doorway content no Google/AdSense).
+ */
+export const SINDICATOS_LIST: SindicatoContactItem[] = SINDICATOS_ALL_LIST.filter(
+  (s) =>
+    s.source !== 'Cadastro Oficial de Transporte Escolar / Registro de Entidades de Classe' &&
+    !(s.telefoneFixo && s.telefoneFixo.trim().length < 13) &&
+    !(s.email && s.email.includes('.alotio.com.br')),
+).map((s) => ({
+  ...s,
+  // Se o e-mail era um alias placeholder interno @alotio.com.br, oculta da visualização pública
+  email: s.email && s.email.toLowerCase().endsWith('@alotio.com.br') ? undefined : s.email,
+  website:
+    s.website && s.website.toLowerCase().includes('alotio.com.br/sindicatos/')
+      ? undefined
+      : s.website,
+}));
 
 export const SINDICATOS_CONTACT_GROUP: ContactListGroup = {
   id: 'sindicatos-associacoes',

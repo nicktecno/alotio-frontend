@@ -14,25 +14,30 @@ import TioReviewsPanel from '@/components/TioReviewsPanel';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
 
-export default function TioDetailPage() {
+export default function TioDetailPage({
+  initialTio = null,
+}: {
+  initialTio?: TioPublicView | null;
+}) {
   const { id } = useParams<{ id: string }>();
-  const [tio, setTio] = useState<TioPublicView | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [tio, setTio] = useState<TioPublicView | null>(initialTio);
+  const [loading, setLoading] = useState(!initialTio);
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
 
   const refreshTio = useCallback(() => {
-    if (!id) return;
-    api.getTioById(id).then((data) => setTio(data as TioPublicView));
-  }, [id]);
+    const targetId = id || initialTio?.id;
+    if (!targetId) return;
+    api.getTioById(targetId).then((data) => setTio(data as TioPublicView));
+  }, [id, initialTio?.id]);
 
   useEffect(() => {
-    if (id) {
+    if (!initialTio && id) {
       api
         .getTioById(id)
         .then((data) => setTio(data as TioPublicView))
         .finally(() => setLoading(false));
     }
-  }, [id]);
+  }, [id, initialTio]);
 
   if (loading) {
     return (
@@ -311,6 +316,63 @@ export default function TioDetailPage() {
               reviewAvgSafety={tio.reviewAvgSafety ?? null}
               onStatsRefresh={refreshTio}
             />
+
+            {/* Guia de Verificação e Contratação Segura */}
+            <div className="border-t border-gray-100 pt-8">
+              <div className="bg-blue-50/70 border border-blue-100 rounded-2xl p-6 space-y-4">
+                <h2 className="font-heading text-lg font-bold text-primary-900">
+                  🛡️ Guia de Verificação e Contratação Segura em {tio.city.name}/{tio.city.state.uf}
+                </h2>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Ao entrar em contato com <strong>{tio.displayName}</strong> (registro / prefixo informado:{' '}
+                  <strong>{tio.prefixo}</strong>), recomendamos que os pais e responsáveis sigam as boas práticas
+                  de segurança previstas no Código de Trânsito Brasileiro (Arts. 136 a 139 do CTB) e nas normas
+                  municipais de {tio.city.name}:
+                </p>
+                <div className="grid sm:grid-cols-2 gap-4 text-sm text-gray-700">
+                  <div className="bg-white p-4 rounded-xl border border-blue-100">
+                    <h3 className="font-bold text-gray-900 mb-1">1. Conferência do Prefixo e Vistoria</h3>
+                    <p className="text-xs text-gray-600 leading-relaxed">
+                      Verifique se o veículo exibe a faixa amarela lateral com a inscrição &ldquo;ESCOLAR&rdquo;, o número
+                      do prefixo <strong>{tio.prefixo}</strong> na lataria e o selo de vistoria semestral atualizado emitido
+                      pela prefeitura ou DETRAN-{tio.city.state.uf}.
+                    </p>
+                  </div>
+                  <div className="bg-white p-4 rounded-xl border border-blue-100">
+                    <h3 className="font-bold text-gray-900 mb-1">2. Cintos e Assentos de Segurança</h3>
+                    <p className="text-xs text-gray-600 leading-relaxed">
+                      Confirme se há cintos de segurança individuais em todos os bancos e combine previamente o uso
+                      de cadeirinha ou assento de elevação (booster) conforme a idade e altura da criança.
+                    </p>
+                  </div>
+                  <div className="bg-white p-4 rounded-xl border border-blue-100">
+                    <h3 className="font-bold text-gray-900 mb-1">3. Rotina de Embarque na Escola</h3>
+                    <p className="text-xs text-gray-600 leading-relaxed">
+                      Alinhe horários de busca em casa, tolerância de espera, protocolo de entrega dentro do portão
+                      escolar{tio.schools.length > 0 ? ` (como ${tio.schools.slice(0, 2).map((s) => s.name).join(' e ')})` : ''} e comunicação via WhatsApp em caso de ausência.
+                    </p>
+                  </div>
+                  <div className="bg-white p-4 rounded-xl border border-blue-100">
+                    <h3 className="font-bold text-gray-900 mb-1">4. Contrato Escrito de Prestação de Serviços</h3>
+                    <p className="text-xs text-gray-600 leading-relaxed">
+                      Formalize sempre a contratação por contrato escrito especificando valor da mensalidade,
+                      cobrança nos meses de férias (janeiro, julho e dezembro), data de vencimento e regras de rescisão.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-4 pt-2 text-xs font-semibold">
+                  <Link href="/guias/como-escolher-transporte-escolar-seguro" className="text-primary hover:underline">
+                    📖 Ler checklist completo de segurança →
+                  </Link>
+                  <Link href="/guias/contrato-transporte-escolar-clausulas-direitos" className="text-primary hover:underline">
+                    📝 O que observar no contrato escolar →
+                  </Link>
+                  <Link href="/tios" className="text-primary hover:underline">
+                    🚐 Buscar mais condutores em {tio.city.name} →
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </main>

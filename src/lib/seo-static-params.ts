@@ -32,27 +32,10 @@ export async function cityStaticParams(): Promise<{ citySlug: string }[]> {
 export async function bairroStaticParams(): Promise<
   { citySlug: string; bairroSlug: string }[]
 > {
-  const cities = await fetchAllCitiesWithTios();
-  const params: { citySlug: string; bairroSlug: string }[] = [];
-  const chunk = 12;
-
-  for (let i = 0; i < cities.length && params.length < MAX_BAIRRO_PATHS; i += chunk) {
-    const slice = cities.slice(i, i + chunk);
-    const batches = await Promise.all(
-      slice.map((c) => fetchNeighborhoodsForCity(c.id)),
-    );
-    slice.forEach((c, j) => {
-      const seen = new Set<string>();
-      for (const n of batches[j] ?? []) {
-        const bairroSlug = neighborhoodSlug(n.name);
-        if (!bairroSlug || seen.has(bairroSlug)) continue;
-        seen.add(bairroSlug);
-        params.push({ citySlug: c.slug, bairroSlug });
-      }
-    });
-  }
-
-  return params.slice(0, MAX_BAIRRO_PATHS);
+  // Não pré-renderizamos milhares de páginas de bairros sem motoristas no build
+  // para evitar páginas superficiais (doorway pages) e acelerar o deploy.
+  // Bairros acessados sob demanda são renderizados via ISR com robots index: total > 0.
+  return [];
 }
 
 export async function tioStaticParams(): Promise<{ id: string }[]> {

@@ -807,6 +807,421 @@ Na Educação Infantil, criar um canal ágil de comunicação (como grupo de avi
 
 A segurança no transporte da Educação Infantil é construída na soma de equipamentos adequados, vigilância ativa e carinho pelo desenvolvimento dos pequenos.`,
   },
+  {
+    slug: 'mei-motorista-transporte-escolar-cnae-impostos-direitos',
+    title:
+      'MEI para Motorista de Transporte Escolar: CNAE, Impostos, Nota Fiscal e Direitos Previdenciários',
+    subtitle:
+      'Guia completo de formalização para o condutor escolar autônomo: como abrir seu CNPJ MEI, limites de faturamento, cobertura do INSS e emissão de recibos e notas.',
+    category: 'Para Condutores',
+    publishedAt: '2026-10-05',
+    updatedAt: '2026-10-20',
+    readTime: '11 min de leitura',
+    author: {
+      name: 'Equipe Editorial Alô Tio',
+      role: 'Especialistas em Gestão e Contabilidade para Transporte Escolar',
+    },
+    excerpt:
+      'Saiba como formalizar sua van escolar como MEI: qual CNAE escolher, valor da guia DAS mensal, auxílio-doença, aposentadoria, emissão de nota fiscal e organização financeira.',
+    tags: [
+      'mei transporte escolar',
+      'cnae transporte escolar',
+      'impostos van escolar',
+      'nota fiscal transporte escolar',
+      'inss motorista escolar',
+      'gestao financeira van',
+    ],
+    content: `A formalização empresarial é um dos passos mais importantes na carreira do transportador escolar autônomo. Atuar com um CNPJ próprio não apenas facilita a comprovação de renda para financiar uma van mais nova com taxas reduzidas e descontos de fábrica (venda direta), como também garante proteção previdenciária pelo INSS para o motorista e sua família.
+
+Neste guia completo, explicamos em detalhes como funciona o regime de Microempreendedor Individual (MEI) para o condutor de transporte escolar, quais são os códigos CNAE corretos, obrigações fiscais e quando vale a pena migrar para Microempresa (ME).
+
+---
+
+## 1. Qual é o CNAE Correto para Transporte Escolar no MEI?
+
+Ao abrir ou atualizar o registro de Microempreendedor Individual no Portal do Empreendedor, o transportador escolar deve selecionar a ocupação específica regulamentada pela Classificação Nacional de Atividades Econômicas (CNAE):
+
+- **CNAE Principal: 4924-8/00 — Transporte escolar**
+- **Descrição oficial no MEI:** Transportador(a) Escolar Independente.
+
+### Atenção à abrangência municipal vs. intermunicipal
+A ocupação de Transportador Escolar Independente no MEI contempla a prestação de serviço de transporte de estudantes dentro do município (ou conforme regulamentação da região metropolitana autorizada). É importante destacar que o CNPJ MEI **não substitui o alvará municipal (prefixo)**: após abrir o MEI, o condutor deve apresentar o Certificado da Condição de Microempreendedor Individual (CCMEI) à secretaria de transportes ou órgão gestor da sua prefeitura para manter seu cadastro de permissionário ou autônomo ativo.
+
+---
+
+## 2. Quanto Custa o Imposto Mensal (Guia DAS-MEI)?
+
+Uma das maiores vantagens do MEI para o tio e a tia da van é a carga tributária fixa e reduzida. O recolhimento é feito por meio de uma única guia mensal chamada **DAS (Documento de Arrecadação do Simples Nacional)**, com vencimento todo dia 20 de cada mês.
+
+A guia DAS do transportador escolar municipal é composta por:
+1. **Contribuição Previdenciária (INSS):** Equivalente a 5% do salário-mínimo vigente.
+2. **ISS (Imposto Sobre Serviços):** Valor fixo mensal de R$ 5,00 destinado ao município.
+
+Independentemente de você emitir 10 ou 30 recibos/contratos no mês (desde que dentro do teto anual de faturamento do MEI), o valor do boleto DAS permanece exatamente o mesmo.
+
+---
+
+## 3. Direitos Previdenciários (INSS) do Transportador MEI
+
+Quem trabalha ao volante sabe que um problema de saúde, uma cirurgia ortopédica ou um afastamento médico pode comprometer imediatamente a renda familiar. Ao manter a guia DAS paga em dia, o motorista escolar passa a ter cobertura previdenciária oficial:
+
+- **Auxílio por Incapacidade Temporária (antigo Auxílio-Doença):** Garantido após 12 meses de carência (ou sem carência em caso de acidente de qualquer natureza).
+- **Salário-Maternidade:** Para as condutoras e monitoras formalizadas como MEI (carência de 10 contribuições mensais).
+- **Aposentadoria por Idade:** Contagem de tempo de contribuição para aposentadoria junto ao INSS.
+- **Pensão por Morte e Auxílio-Reclusão:** Proteção financeira para os dependentes legais do transportador.
+
+> **Dica de planejamento:** Caso o transportador deseje se aposentar com valor superior a um salário-mínimo ou aproveitar a contagem para aposentadoria por tempo de contribuição, é possível realizar a complementação mensal de 15% por meio de guia GPS específica (código 1910), sob orientação contábil.
+
+---
+
+## 4. Contratação de Monitor(a) Escolar pelo MEI
+
+O Microempreendedor Individual tem direito legal de contratar **até 1 (um) empregado registrado** (CLT) recebendo um salário-mínimo ou o piso salarial da categoria definido em convenção coletiva.
+
+Isso é ideal para o transportador que precisa de um(a) **monitor(a) ou auxiliar de transporte escolar** fixo na van para atender crianças da Educação Infantil, recolhendo apenas 3% de INSS patronal e 8% de FGTS sobre a folha do auxiliar.
+
+---
+
+## 5. Emissão de Nota Fiscal (NFS-e) e Contratos com Pais e Empresas
+
+- **Para pessoas físicas (pais e responsáveis):** A legislação do MEI dispensa a emissão obrigatória de Nota Fiscal eletrônica para consumidor pessoa física, a menos que o responsável solicite. Na prática, o contrato anual de prestação de serviços acompanhado dos comprovantes de pagamento mensal (PIX ou boleto bancário) já formaliza a relação jurídica.
+- **Para pessoas jurídicas (escolas, prefeituras ou empresas que subsidiam auxílio-transporte aos filhos de funcionários):** A emissão da Nota Fiscal de Serviços Eletrônica (NFS-e) é obrigatória e hoje é realizada gratuitamente pelo Portal Nacional de Emissão de NFS-e ou pelo aplicativo NFS-e Mobile com o login Gov.br.
+
+---
+
+## 6. Organização Financeira: Separando Conta Pessoal e Conta da Van
+
+Um erro comum entre transportadores autônomos é misturar o dinheiro das mensalidades recebidas no início do mês com as despesas domésticas da família, ficando sem caixa nos meses de vistoria, troca de pneus ou IPVA.
+
+Boas práticas para manter sua operação saudável:
+1. **Tenha uma conta bancária exclusiva para a van (PJ ou separada):** Receba todos os PIX de mensalidades nessa conta e pague combustível, oficina, seguro e monitor por ela.
+2. **Crie o Fundo de Reserva de Férias e Vistoria:** Separe mensalmente de 10% a 15% do faturamento bruto em uma aplicação de liquidez diária (CDB 100% CDI) para cobrir as revisões semestrais de janeiro e julho.
+3. **Emita a Declaração Anual (DASN-SIMEI):** Até o dia 31 de maio de cada ano, informe à Receita Federal o faturamento bruto total recebido no ano anterior para manter seu CNPJ 100% regular.`,
+  },
+  {
+    slug: 'transporte-escolar-inclusivo-criancas-autistas-tea-pcd',
+    title:
+      'Transporte Escolar Inclusivo: Cuidados, Rotina e Adaptação para Crianças Autistas (TEA) e com Deficiência',
+    subtitle:
+      'Como preparar a rotina da van escolar, a comunicação com a família e o acolhimento sensorial para estudantes neurodivergentes e com mobilidade reduzida.',
+    category: 'Dicas para Pais',
+    publishedAt: '2026-10-09',
+    updatedAt: '2026-10-22',
+    readTime: '10 min de leitura',
+    author: {
+      name: 'Equipe Editorial Alô Tio',
+      role: 'Especialistas em Educação Inclusiva e Segurança Infantil',
+    },
+    excerpt:
+      'Guia prático para pais, condutores e monitores sobre transporte escolar inclusivo para crianças no espectro autista (TEA), TDAH e PCD: previsibilidade, estímulos sensoriais e segurança.',
+    tags: [
+      'transporte escolar inclusivo',
+      'crianca autista van escolar',
+      'tea transporte escolar',
+      'inclusao escolar',
+      'monitor transporte escolar',
+      'acolhimento infantil',
+    ],
+    content: `O trajeto entre a casa e a escola faz parte da jornada pedagógica e emocional de toda criança. Para estudantes no Transtorno do Espectro Autista (TEA), com Transtorno do Déficit de Atenção com Hiperatividade (TDAH), síndrome de Down ou outras especificidades do neurodesenvolvimento e mobilidade, a viagem na van escolar pode ser um momento de grande autonomia e socialização — desde que conduzida com preparo, empatia e previsibilidade.
+
+Neste artigo, reunimos orientações práticas para famílias, transportadores escolares e monitores construírem uma experiência segura, acolhedora e tranquila no transporte escolar inclusivo.
+
+---
+
+## 1. A Ficha de Acolhimento e Anamnese Sensorial
+
+Antes do primeiro dia de aula, é fundamental que os pais e o transportador (junto com o monitor ou monitora da van) realizem uma conversa detalhada. Cada criança neurodivergente é única, e conhecer seus hábitos evita gatilhos de estresse durante o trânsito:
+
+- **Hipersensibilidade auditiva:** A criança se incomoda com música alta no rádio, buzinas, sirenes ou conversas muito agitadas dentro da van? O uso de abafadores auriculares (fones redutores de ruído) durante o percurso costuma ajudar imensamente.
+- **Sensibilidade térmica e tátil:** Algumas crianças sentem desconforto com o vento direto do ar-condicionado ou com o toque da faixa transversal do cinto de segurança no pescoço (o uso de protetores acolchoados macios de cinto resolve grande parte desse incômodo).
+- **Comunicação verbal e não verbal:** Caso a criança seja não verbal ou utilize comunicação alternativa (CAA), o motorista e o monitor devem conhecer os sinais básicos que ela utiliza para expressar sede, calor, dor, vontade de ir ao banheiro ou desconforto.
+
+---
+
+## 2. Previsibilidade e Assento Fixo na Van
+
+Crianças no espectro autista geralmente se sentem muito mais seguras quando a rotina segue um padrão previsível e estruturado:
+
+1. **Assento fixo todos os dias:** Reservar sempre o mesmo banco na van escolar (preferencialmente próximo ao monitor ou em local com menor fluxo de passagem de outros colegas) reduz drasticamente a ansiedade no embarque.
+2. **História Social (Social Story) antes do início das aulas:** Apresentar fotos da van, do motorista e da monitora para a criança nos dias que antecedem o início do transporte ajuda a criança a reconhecer rostos e ambientes familiares.
+3. **Avisos prévios sobre mudanças na rota:** Se houver obra na rua, chuva forte que atrase o horário ou substituição temporária do veículo para manutenção, avise os pais com antecedência para que possam preparar a criança verbalmente ou visualmente em casa.
+
+---
+
+## 3. O Papel do Objeto de Transição e Regulação
+
+Permitir que a criança leve consigo um objeto de autorregulação seguro (como um brinquedo macio, mordedor sensorial ou livro de figuras, evitando objetos rígidos ou pontiagudos que ofereçam risco em caso de frenagem brusca) ajuda a manter o foco e a calma durante congestionamentos.
+
+O monitor escolar deve ser orientado a:
+- Falar sempre em tom de voz calmo, claro e objetivo.
+- Evitar segurar ou conter a criança bruscamente sem necessidade de segurança, explicando cada ação antes de realizá-la (*"Agora a tia vai fechar o seu cinto para a van começar a andar"*).
+- Observar sinais iniciais de sobrecarga sensorial (como tapar os ouvidos, balançar o corpo com aflição ou choro) e agir preventivamente reduzindo o volume da TV/rádio e oferecendo acolhimento.
+
+---
+
+## 4. Prevenção de Fugas (Elopement) no Embarque e Desembarque
+
+Muitas crianças pequenas ou neurodivergentes podem agir por impulso ao ver o portão da escola ou de casa aberto e correr em direção à calçada ou à via. Por isso, o protocolo de porta da van escolar deve ser rigoroso:
+
+- A porta corrediça da van só deve ser aberta após o veículo estar **totalmente estacionado com freio de estacionamento acionado**.
+- O monitor desce primeiro ou posiciona-se na base do degrau, segurando a mão da criança antes que o cinto seja destravado.
+- A transição de entrega na portaria da escola deve ser feita **mão a mão** com o profissional de apoio escolar ou inspetor designado pelo colégio.
+
+---
+
+## 5. Parceria Transparente entre Família, Escola e Tio da Van
+
+O sucesso do transporte inclusivo nasce da comunicação diária sem julgamentos. Quando a criança teve uma noite difícil de sono ou está passando por ajuste de medicação ou rotina terapêutica (ABA, fonoaudiologia, terapia ocupacional), um breve aviso pelo WhatsApp ao transportador pela manhã permite que toda a equipe da van redobre o carinho e a atenção naquele dia.`,
+  },
+  {
+    slug: 'primeiros-socorros-protocolos-emergencia-transporte-escolar',
+    title:
+      'Primeiros Socorros e Protocolos de Emergência no Transporte Escolar: Guia Completo',
+    subtitle:
+      'Como agir diante de mal-estar súbito, engasgo, sangramento nasal, crise convulsiva ou pane mecânica durante a rota com estudantes a bordo.',
+    category: 'Segurança',
+    publishedAt: '2026-10-12',
+    updatedAt: '2026-10-25',
+    readTime: '11 min de leitura',
+    author: {
+      name: 'Equipe Editorial Alô Tio',
+      role: 'Especialistas em Segurança Viária e Prevenção de Acidentes',
+    },
+    excerpt:
+      'Procedimentos essenciais de emergência para condutores e monitores de vans escolares: manobra de desengasgo, convulsão, febre, pane na via e telefones de socorro.',
+    tags: [
+      'primeiros socorros transporte escolar',
+      'protocolo emergencia van escolar',
+      'seguranca infantil',
+      'lei lucas primeiros socorros',
+      'curso transporte escolar',
+      'direcao defensiva',
+    ],
+    content: `Transportar dezenas de crianças e adolescentes todos os dias exige muito mais do que habilidade ao volante. O condutor escolar e seu monitor são os adultos responsáveis pela integridade física dos alunos durante todo o trajeto entre a residência e a instituição de ensino.
+
+Inspirado nas diretrizes da **Lei Lucas (Lei Federal nº 13.722/2018)** — que tornou obrigatória a capacitação em noções básicas de primeiros socorros para profissionais da educação básica — e nos módulos do Curso Especializado para Condutores de Veículos de Transporte Escolar (SENATRAN/SEST SENAT), este guia detalha os protocolos fundamentais de prevenção e resposta a emergências a bordo.
+
+---
+
+## 1. Regra Número Um: Estacionar com Segurança Antes de Agir
+
+Diante de qualquer intercorrência médica ou comportamental dentro da van (vômito, engasgo, choro intenso, sangramento nasal ou discussão entre alunos), o motorista **jamais deve tentar atender a criança enquanto dirige**.
+
+O protocolo padrão de segurança viária determina:
+1. Acionar imediatamente a seta e o pisca-alerta.
+2. Reduzir a velocidade gradualmente e encostar o veículo em local seguro, fora da faixa de rolamento (recuo, rua lateral tranquila ou posto de combustível).
+3. Acionar o freio de estacionamento e manter os demais alunos afivelados em seus bancos enquanto presta o auxílio junto ao monitor.
+
+---
+
+## 2. Como Agir nas Ocorrências Infantis Mais Comuns
+
+### A) Engasgo (Obstrução de Vias Aéreas por Corpo Estranho — OVACE)
+Por segurança, a recomendação principal nas vans escolares é **não consumir alimentos, balas, pirulitos ou chicletes com o veículo em movimento**, pois uma frenagem ou lombada pode causar aspiração e engasgo grave.
+- **Engasgo parcial (a criança tosse, chora ou consegue emitir sons):** Incentive a criança a continuar tossindo com força e não dê tapas nas costas nem ofereça água, pois isso pode deslocar o alimento para uma obstrução total.
+- **Engasgo total (a criança não emite som, leva as mãos ao pescoço ou apresenta lábios arroxeados):** Peça imediatamente para o monitor ou passageiro mais velho ligar para o **192 (SAMU)** ou **193 (Corpo de Bombeiros)** e aplique a **Manobra de Heimlich** (compressões abdominais em "J" para dentro e para cima, logo acima do umbigo e abaixo do osso esterno, posicionando-se ajoelhado atrás da criança) até a desobstrução.
+
+### B) Sangramento Nasal (Epistaxe)
+Muito comum em dias de tempo seco ou calor intenso dentro do veículo:
+- **O que fazer:** Mantenha a criança sentada com a cabeça levemente inclinada **para a frente** (nunca incline a cabeça para trás, para evitar que a criança engula ou aspire o sangue, o que provoca náuseas e vômitos).
+- Comprima suavemente a parte macia da narina afetada com gaze ou lenço limpo por 5 a 10 minutos contínuos e avise os pais.
+
+### C) Crise Convulsiva ou Febril
+Caso uma criança apresente crise convulsiva durante o percurso:
+- **Proteja a cabeça:** Apoie a cabeça da criança sobre uma mochila macia ou casaco dobrado para evitar traumas contra a estrutura do banco ou janela.
+- **Lateralize o corpo:** Vire a criança delicadamente de lado (posição lateral de segurança) para evitar que a saliva ou eventual vômito bloqueie a respiração.
+- **O que NUNCA fazer:** Jamais tente puxar ou segurar a língua da criança, não coloque dedos ou objetos dentro da boca e não ofereça água ou medicamentos durante ou logo após a crise.
+- Cronometre o tempo da crise, acione o **SAMU (192)** imediatamente e comunique a família.
+
+### D) Enjoo de Movimento (Cinetose) e Vômito
+- Crianças com tendência a enjoo no trânsito devem viajar nos **bancos dianteiros da área de passageiros**, onde a percepção de balanço lateral é menor e há visão do horizonte.
+- Mantenha sempre sacos plásticos higiênicos impermeáveis, lenços umedecidos, papel-toalha e álcool 70% em compartimento de fácil acesso do monitor.
+
+---
+
+## 3. Protocolo em Caso de Pane Mecânica ou Pneu Furado na Rota
+
+Se o veículo apresentar falha mecânica, superaquecimento ou pneu furado com alunos a bordo:
+1. Estacione em local seguro e sinalize a via com o triângulo de segurança a pelo menos 30 metros (ou mais, conforme a velocidade da via).
+2. **Avalie o risco do entorno:** Em vias urbanas tranquilas, manter as crianças sentadas com cinto afivelado dentro da van costuma ser mais seguro do que desembarcá-las em calçadas estreitas. Já em rodovias ou vias expressas com risco de colisão traseira, todos os passageiros devem desembarcar pela porta lateral voltada para o acostamento sob condução do monitor e aguardar em área protegida além da defensa metálica (guard-rail), longe da pista.
+3. Acione o colega transportador de **apoio mútuo (van parceira credenciada)** da mesma região e avise imediatamente os pais no grupo ou lista de transmissão sobre o transbordo seguro e a previsão atualizada de chegada.
+
+---
+
+## 4. A Ficha de Emergência de Bordo
+
+Todo transportador escolar profissional deve manter uma ficha impressa plastificada (e também salva offline no celular) contendo para cada aluno:
+- Nome completo da criança, data de nascimento e escola/turno.
+- Telefones do pai, da mãe e de um terceiro contato de emergência (avós ou tios).
+- Informação sobre plano de saúde, hospital de referência, alergias graves informadas pela família e medicamentos de uso contínuo.
+- Telefones rápidos de emergência: **192 (SAMU)**, **193 (Bombeiros)** e **190 (Polícia Militar)**.`,
+  },
+  {
+    slug: 'como-calcular-preco-mensalidade-transporte-escolar-planilha-custos',
+    title:
+      'Como Calcular o Preço da Mensalidade Escolar: Planilha de Custos Fixos, Variáveis e Margem',
+    subtitle:
+      'Aprenda a precificar corretamente a mensalidade da sua van escolar sem trabalhar no prejuízo: cálculo de custo por quilômetro, depreciação da frota e ponto de equilíbrio.',
+    category: 'Para Condutores',
+    publishedAt: '2026-10-16',
+    updatedAt: '2026-10-28',
+    readTime: '12 min de leitura',
+    author: {
+      name: 'Equipe Editorial Alô Tio',
+      role: 'Especialistas em Economia e Gestão de Transporte Escolar',
+    },
+    excerpt:
+      'Passo a passo matemático para calcular a mensalidade do transporte escolar: como somar diesel, pneus, manutenção, depreciação, seguro, monitor e pró-labore por aluno.',
+    tags: [
+      'calcular mensalidade transporte escolar',
+      'preco van escolar',
+      'planilha custos transporte escolar',
+      'custo por km van escolar',
+      'lucro transporte escolar',
+      'reajuste anual van escolar',
+    ],
+    content: `Uma das maiores armadilhas financeiras no transporte escolar é definir o preço da mensalidade apenas copiando o valor cobrado pelo colega da mesma escola — ou, pior ainda, baixando o preço sem conhecer o próprio custo real por quilômetro rodado.
+
+Quando o transportador considera apenas o gasto imediato com óleo diesel e esquece de incluir a **depreciação da van**, o desgaste de pneus, o fundo de manutenção mecânica e o seu próprio salário (pró-labore), ele corre o risco de acumular prejuízo silencioso e não ter capital para trocar de veículo quando atingir o limite de idade da prefeitura.
+
+Neste guia prático, ensinamos a metodologia profissional de formação de preços aplicada ao transporte escolar (que você também pode simular gratuitamente na nossa **[Calculadora de Custos e Mensalidade](/ferramentas/calculadora-mensalidade)**).
+
+---
+
+## 1. Entendendo a Diferença entre Custos Fixos e Custos Variáveis
+
+Na contabilidade do transporte escolar, todas as despesas da operação dividem-se em dois grandes grupos:
+
+### A) Custos Fixos Mensais (Existem mesmo com a van parada nas férias)
+São aqueles que você paga todos os meses ou anualmente (divididos por 12 meses), independentemente da quilometragem rodada:
+1. **Remuneração do Monitor(a) Escolar:** Salário mensal + encargos (FGTS, INSS, provisão de 13º salário e férias, equivalentes a cerca de 1/12 avos adicionais por mês).
+2. **Seguro do Veículo + Seguro APP/RCF:** Valor anual da apólice ou proteção veicular dividido por 12.
+3. **Impostos e Taxas de Licenciamento:** IPVA anual, taxas de vistoria semestral da prefeitura/DETRAN, aferição bienal do tacógrafo (INMETRO), guia DAS-MEI ou Simples Nacional e mensalidade do sindicato/associação, tudo rateado por 12 meses.
+4. **Depreciação Mensal da Van:** Todo veículo comercial perde valor de mercado com o uso e o passar dos anos. Se uma van avaliada em R$ 180.000 desvaloriza cerca de 8% a 10% ao ano, isso representa **R$ 1.200 a R$ 1.500 por mês** que precisam retornar na mensalidade para que você consiga renovar a frota no futuro.
+5. **Pró-Labore do Condutor:** O valor justo pelo seu trabalho diário como motorista profissional e gestor das rotas.
+
+### B) Custos Variáveis (Proporcionais aos quilômetros rodados)
+Variam diretamente conforme a extensão das rotas nos turnos da manhã, meio-dia e tarde:
+1. **Combustível (Diesel S10):** Calculado pela fórmula: *(Quilometragem mensal total ÷ Consumo médio da van em km/L) × Preço do litro do diesel*.
+2. **Pneus:** Um jogo de 4 pneus de carga (linha comercial "C" de 8 ou 10 lonas) dura em média de 45.000 a 55.000 km. Divida o custo de um jogo novo pela vida útil em km e multiplique pela quilometragem mensal.
+3. **Manutenção Preventiva e Corretiva:** Troca de óleo e filtros a cada 10.000 km, pastilhas e discos de freio, kit de embreagem, suspensão, correia dentada e bateria.
+
+---
+
+## 2. Exemplo Prático de Cálculo de Mensalidade
+
+Imagine uma van escolar de **15 lugares** que roda **100 km por dia letivo** (cerca de 2.200 km por mês em 22 dias úteis), com consumo urbano médio de **8,5 km/L** de Diesel S10 a **R$ 6,10/L**:
+
+- **Gasto mensal com Diesel:** (2.200 ÷ 8,5) × R$ 6,10 = **R$ 1.578,80**
+- **Provisão mensal de Manutenção e Pneus:** **R$ 1.150,00**
+- **Taxas, IPVA, Vistoria, Seguro APP/Casco e MEI (média mensal):** **R$ 950,00**
+- **Depreciação / Reserva para troca de frota:** **R$ 1.300,00**
+- **Auxiliar / Monitora (meio período ou integral + provisões):** **R$ 1.900,00**
+- **Pró-labore desejado pelo condutor:** **R$ 5.500,00**
+
+**Custo Operacional Total Mensal:** **R$ 12.378,80**
+
+### Quantos alunos pagantes você atende nos turnos?
+Se a van opera em **2 turnos completos** com taxa de ocupação média saudável de **26 alunos transportados** (considerando capacidade de 15 lugares por viagem com pequena margem de vacância):
+- **Custo de equilíbrio por aluno:** R$ 12.378,80 ÷ 26 alunos = **R$ 476,10**
+- Adicionando **15% de margem de segurança operacional** (para inadimplência eventual, reajustes repentinos do diesel no meio do ano e investimentos):
+- **Mensalidade ideal sugerida para essa rota:** **R$ 547,50 a R$ 560,00 por aluno**.
+
+---
+
+## 3. Critérios para Precificação Diferenciada por Rota ou Turno
+
+Nem todo passageiro gera o mesmo custo operacional para a van escolar. Você pode estruturar sua tabela comercial com critérios transparentes:
+- **Raio de distância (Zonas de embarque):** Alunos que moram a menos de 3 km da escola em ruas de acesso direto têm custo menor de tempo e combustível do que alunos em condomínios afastados que adicionam 15 minutos e 6 km extras ao roteiro.
+- **Transporte em período integral ou meio trecho (só ida ou só volta):** Muitos transportadores aplicam desconto de apenas 20% a 30% na modalidade "só ida" ou "só volta" quando não é possível preencher a outra metade da vaga com outro aluno no mesmo turno.
+- **Desconto para irmãos:** É prática tradicional conceder de 5% a 10% de desconto na segunda mensalidade para irmãos que embarcam no mesmo endereço, pois há economia real de tempo de parada única na porta da residência.
+
+> **Teste agora com os números reais da sua van:** Acesse gratuitamente a nossa **[Calculadora de Custos e Mensalidade](/ferramentas/calculadora-mensalidade)** para simular seu preço ideal por aluno em menos de 1 minuto.`,
+  },
+  {
+    slug: 'regras-prefeituras-vans-escolares-capitais-dtp-bhtrans-urbs-eptc-smtr',
+    title:
+      'Regras das Prefeituras para Vans Escolares nas Capitais: DTP-SP, BHTrans, URBS, EPTC e SMTR-RJ',
+    subtitle:
+      'Panorama comparativo das exigências municipais de idade máxima da frota, identidade visual, vistoria semestral e obrigatoriedade de monitor nas principais capitais.',
+    category: 'Legislação',
+    publishedAt: '2026-10-19',
+    updatedAt: '2026-10-30',
+    readTime: '12 min de leitura',
+    author: {
+      name: 'Equipe Editorial Alô Tio',
+      role: 'Especialistas em Legislação Municipal de Transporte Escolar',
+    },
+    excerpt:
+      'Compare as regras municipais para transporte escolar em São Paulo (DTP), Belo Horizonte (BHTrans/Sumob), Curitiba (URBS), Porto Alegre (EPTC) e Rio de Janeiro (SMTR).',
+    tags: [
+      'dtp sp transporte escolar',
+      'bhtrans transporte escolar',
+      'urbs curitiba van escolar',
+      'eptc porto alegre escolar',
+      'smtr rj transporte escolar',
+      'idade maxima van escolar',
+    ],
+    content: `Embora os Artigos 136 a 139 do Código de Trânsito Brasileiro (CTB) estabeleçam a base legal nacional para o transporte coletivo de escolares, o Artigo 139 do próprio CTB determina expressamente que **os municípios têm competência para editar normas complementares** sobre o licenciamento, a idade máxima dos veículos, a padronização visual e as regras de operação local.
+
+Na prática, isso significa que um veículo ou procedimento aprovado em uma cidade pode ter exigências adicionais na cidade vizinha. Neste guia comparativo, reunimos os principais requisitos dos órgãos gestores das maiores capitais brasileiras para orientar tanto os transportadores quanto as famílias que desejam verificar a regularidade da van escolar.
+
+---
+
+## 1. São Paulo / SP — DTP (Departamento de Transportes Públicos)
+
+Na capital paulista, o serviço é regulamentado pela Secretaria Municipal de Mobilidade e Trânsito (SMT) por meio do **DTP**, sendo conhecido tradicionalmente pela sigla **TEG** (na rede pública gratuita) e pelo transporte escolar particular credenciado:
+
+- **Identificação oficial:** Todo veículo regularizado possui o **CRM (Certificado de Registro Municipal)** da van e o **CMC (Cadastro Municipal de Condutores)** do motorista, além do número de prefixo estampado na carroceria e selo de vistoria no para-brisa.
+- **Monitor escolar:** A legislação municipal paulistana exige a presença de acompanhante (monitor) maior de 18 anos devidamente cadastrado para o transporte de alunos da Educação Infantil e séries iniciais.
+- **Limite de idade da frota:** O município estabelece limites máximos de vida útil conforme a categoria do veículo (vans, micro-ônibus e ônibus), com regras específicas de transição e vistorias técnicas periódicas em organismos de inspeção acreditados pelo INMETRO/DTP.
+
+---
+
+## 2. Belo Horizonte / MG — Sumob / BHTrans
+
+Em Belo Horizonte, a gestão do transporte escolar é conduzida pela Superintendência de Mobilidade do Município de Belo Horizonte (**Sumob / BHTrans**):
+
+- **Autorização e Registro:** Os veículos autorizados recebem número de registro visível nas laterais e traseira, seguindo o padrão visual com faixa amarela e inscrição "ESCOLAR".
+- **Acompanhante obrigatório:** A regulamentação municipal de Belo Horizonte exige a presença de acompanhante (monitor) cadastrado na viagem sempre que houver transporte de crianças de até 12 anos incompletos ou conforme as diretrizes do Regulamento do Serviço de Transporte Escolar municipal.
+- **Vistorias semestrais:** Duas inspeções obrigatórias por ano (geralmente concentradas antes do início do 1º e do 2º semestres letivos) verificam estado de conservação dos bancos, cintos, tacógrafo, pneus e parte elétrica.
+
+---
+
+## 3. Curitiba / PR — URBS (Urbanização de Curitiba S.A.)
+
+Curitiba possui uma das regulamentações de transporte escolar mais tradicionais do país, gerida pela **URBS**:
+
+- **Identidade visual característica:** Os veículos autorizados seguem rigorosa padronização visual definida pela URBS, com número de prefixo destacado e selo de vistoria semestral.
+- **Curso e Cadastro de Condutores e Monitores:** Tanto o permissionário quanto os motoristas colaboradores e monitores precisam manter cadastro ativo na URBS, com certidões negativas criminais atualizadas e curso especializado averbado na CNH.
+- **Consulta pública:** A prefeitura disponibiliza canais para que os pais consultem a situação cadastral do prefixo do veículo antes da contratação.
+
+---
+
+## 4. Porto Alegre / RS — EPTC (Empresa Pública de Transporte e Circulação)
+
+Na capital gaúcha, a fiscalização e o credenciamento cabem à **EPTC**:
+
+- **Prefixo e Selo de Vistoria:** As vans escolares autorizadas pela EPTC passam por vistorias periódicas rigorosas que avaliam mais de 100 itens mecânicos, estruturais e de segurança interna.
+- **Operação nas portas das escolas:** A EPTC mantém áreas exclusivas de embarque e desembarque sinalizadas nas portas dos colégios, onde apenas veículos com prefixo escolar regularizado têm permissão de parada rápida nos horários de entrada e saída de turno.
+
+---
+
+## 5. Rio de Janeiro / RJ — SMTR (Secretaria Municipal de Transportes) e DETRAN-RJ
+
+No município do Rio de Janeiro, o transporte escolar é fiscalizado pela **SMTR** em conjunto com as vistorias do **DETRAN-RJ**:
+
+- **Numeração e Faixa Padrão:** Os veículos ostentam a faixa horizontal amarela padrão CTB e o número de autorização municipal da SMTR, além do cartão de identificação do permissionário fixado em local visível no interior do veículo.
+- **Calendário anual de vistoria:** O permissionário deve comparecer anualmente/semestralmente conforme calendário oficial publicado no Diário Oficial do Município por final de placa ou número de autorização.
+
+---
+
+## 6.Transporte Escolar Intermunicipal: O que Muda?
+
+Quando o estudante mora em um município da Região Metropolitana e estuda em uma escola localizada na cidade vizinha (por exemplo, mora em São Bernardo do Campo ou Guarulhos e estuda em São Paulo, ou mora em Nova Lima e estuda em Belo Horizonte), o transporte cruza limites municipais.
+
+Nesses casos, além de observar as normas municipais de origem e destino para circulação e parada nas escolas, o transportador deve verificar as exigências da agência reguladora estadual de transporte intermunicipal (como **ARTESP/EMTU** em São Paulo, **DER-MG** em Minas Gerais, **DER/AMEP** no Paraná ou **DETRO-RJ** no Rio de Janeiro). No **Alô Tio**, os perfis que atendem rotas entre duas cidades exibem claramente o selo **Intermunicipal** para facilitar a busca das famílias.`,
+  },
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {

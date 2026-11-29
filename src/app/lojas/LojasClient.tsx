@@ -212,7 +212,14 @@ export default function LojasClient() {
           {loading ? (
             <p className="text-gray-500">Carregando…</p>
           ) : stores.length === 0 ? (
-            <p className="text-gray-600">Nenhuma loja encontrada.</p>
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center space-y-3">
+              <p className="text-gray-800 font-semibold text-lg">
+                Nenhuma loja encontrada para os filtros selecionados.
+              </p>
+              <p className="text-sm text-gray-500 max-w-xl mx-auto">
+                Experimente limpar o filtro de estado/cidade ou confira abaixo nosso guia técnico para compra, adaptação e manutenção preventiva de vans escolares.
+              </p>
+            </div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {stores.map((s) => (
@@ -220,6 +227,67 @@ export default function LojasClient() {
               ))}
             </div>
           )}
+
+          {/* Guia Editorial de Compra, Adaptação e Manutenção de Vans Escolares */}
+          <section className="mt-12 bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 space-y-6">
+            <div>
+              <h2 className="font-heading text-2xl font-bold text-primary-900 mb-3">
+                Guia para Transportadores: Como Comprar, Adaptar e Manter sua Van Escolar
+              </h2>
+              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
+                A aquisição ou renovação de uma <strong>van escolar</strong> (como Renault Master, Mercedes-Benz
+                Sprinter, Fiat Ducato, Peugeot Boxer, Citroën Jumper ou Ford Transit) é o principal investimento do
+                condutor escolar autônomo. Além do estado mecânico do motor e câmbio, é fundamental observar a
+                homologação da transformação para transporte de passageiros e a idade máxima de frota permitida pela
+                prefeitura do seu município.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-5">
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">
+                  🚐 1. Homologação e Capacidade (CAT/CSV)
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Ao adquirir uma van transformada para escolar (15 a 21 lugares), verifique se a modificação consta no
+                  CRLV-e com Certificado de Segurança Veicular (CSV) do INMETRO e se a distribuição das bancadas atende
+                  às normas de espaçamento e cintos individuais do CONTRAN.
+                </p>
+              </div>
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">
+                  🔧 2. Itens Obrigatórios para Vistoria
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Antes da inspeção semestral, revise o cronotacógrafo aferido pelo INMETRO, limitadores de abertura nos
+                  vidros corrediços (máximo de 10 cm), faixa lateral amarela refletiva ou pintada, pneus sem reformas
+                  proibidas e sistema de iluminação de posição superior.
+                </p>
+              </div>
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">
+                  📊 3. Planejamento de Custos e Depreciação
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Inclua sempre a depreciação anual do veículo, troca preventiva de kit de embreagem, pastilhas de
+                  freio, óleo e filtros no cálculo da mensalidade cobrada das famílias para manter sua operação
+                  saudável e lucrativa.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-4 pt-3 border-t border-gray-100 text-xs sm:text-sm font-semibold">
+              <Link href="/guias/manutencao-preventiva-van-escolar-vistoria" className="text-primary hover:underline">
+                🔧 Guia Completo de Manutenção Preventiva para Vistoria →
+              </Link>
+              <Link href="/guias/exigencias-legais-van-escolar-ctb" className="text-primary hover:underline">
+                ⚖️ Exigências Legais do CTB para Vans Escolares →
+              </Link>
+              <Link href="/ferramentas/calculadora-mensalidade" className="text-primary hover:underline">
+                🧮 Calculadora de Custos e Mensalidade da Van →
+              </Link>
+            </div>
+          </section>
         </div>
       </main>
       <Footer />

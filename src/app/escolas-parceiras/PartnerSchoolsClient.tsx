@@ -37,9 +37,21 @@ export default function PartnerSchoolsClient() {
           {loading ? (
             <p className="text-gray-500">Carregando…</p>
           ) : schools.length === 0 ? (
-            <div className="py-14 text-center">
-              <h2 className="text-xl font-bold text-primary-900">Em breve, novas escolas parceiras</h2>
-              <Link href="/cadastro-escola-parceira" className="inline-block mt-4 text-primary font-semibold hover:underline">Anunciar uma escola →</Link>
+            <div className="py-10 px-6 bg-white rounded-2xl border border-amber-200 text-center space-y-3">
+              <h2 className="text-xl font-bold text-primary-900">Espaço para Instituições de Ensino Parceiras</h2>
+              <p className="text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                O programa de Escolas Parceiras do Alô Tio conecta colégios particulares e instituições de educação
+                infantil, ensino fundamental e médio às famílias e aos transportadores escolares credenciados que
+                atendem sua portaria diariamente.
+              </p>
+              <div className="flex flex-wrap justify-center gap-4 pt-2">
+                <Link href="/cadastro-escola-parceira" className="inline-block bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-600 transition">
+                  Cadastrar minha escola →
+                </Link>
+                <Link href="/tios" className="inline-block border border-gray-300 bg-white text-gray-800 px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-50 transition">
+                  Buscar transporte por escola →
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -61,6 +73,63 @@ export default function PartnerSchoolsClient() {
               ))}
             </div>
           )}
+
+          {/* Guia Editorial de Integração Escola, Família e Transporte Escolar */}
+          <div className="mt-12 bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 space-y-6">
+            <div>
+              <h2 className="font-heading text-2xl font-bold text-primary-900 mb-3">
+                Como Escolas, Famílias e Transportadores Trabalham Juntos pela Segurança dos Alunos
+              </h2>
+              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
+                A rotina de chegada e saída na portaria escolar é um dos momentos mais sensíveis do dia letivo. Uma
+                parceria bem estruturada entre a coordenação da escola, os condutores de vans escolares credenciados e
+                os pais reduz filas duplas no entorno do colégio, previne atrasos e garante que cada aluno seja
+                entregue apenas a profissionais identificados e autorizados pela família.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-5">
+              <div className="bg-amber-50/50 border border-amber-100 rounded-xl p-5">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">
+                  🏫 1. Cadastro de Transportadores na Portaria
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Escolas organizadas mantêm uma lista atualizada dos condutores e monitores que atendem cada aluno,
+                  incluindo número do prefixo municipal, telefone de contato direto e autorização assinada pelos pais.
+                </p>
+              </div>
+              <div className="bg-amber-50/50 border border-amber-100 rounded-xl p-5">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">
+                  🚸 2. Protocolo de Embarque e Desembarque
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Para alunos da Educação Infantil e Ensino Fundamental I, a entrega deve ser feita dentro do portão da
+                  escola, com conferência nominal pela equipe escolar ou pelo monitor(a) da van escolar.
+                </p>
+              </div>
+              <div className="bg-amber-50/50 border border-amber-100 rounded-xl p-5">
+                <h3 className="font-heading font-bold text-primary-900 mb-2">
+                  📲 3. Comunicação de Contraturnos e Eventos
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Mudanças no calendário escolar, semanas de provas, passeios ou saídas antecipadas devem ser
+                  comunicadas com antecedência pela família ao transportador escolar para ajuste seguro da rota.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-4 pt-3 border-t border-gray-100 text-xs sm:text-sm font-semibold">
+              <Link href="/guias/adaptacao-crianca-transporte-escolar-dicas" className="text-primary hover:underline">
+                👶 Guia: Adaptação da criança na van escolar →
+              </Link>
+              <Link href="/guias/direitos-deveres-pais-transporte-escolar" className="text-primary hover:underline">
+                📋 Direitos e deveres dos pais no transporte escolar →
+              </Link>
+              <Link href="/tios" className="text-primary hover:underline">
+                🚐 Buscar condutores por escola →
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
       <Footer />

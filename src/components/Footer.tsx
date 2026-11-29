@@ -33,7 +33,19 @@ export default function Footer() {
               |
             </span>
             <Link href="/guias" className="text-primary-200 hover:text-white transition">
-              Guias & Dicas
+              Guias & Legislação
+            </Link>
+            <span className="text-primary-700 select-none hidden sm:inline" aria-hidden>
+              |
+            </span>
+            <Link href="/ferramentas/calculadora-mensalidade" className="text-primary-200 hover:text-white transition">
+              Calculadora de Custos
+            </Link>
+            <span className="text-primary-700 select-none hidden sm:inline" aria-hidden>
+              |
+            </span>
+            <Link href="/ferramentas/cartao-digital" className="text-primary-200 hover:text-white transition">
+              Cartão Digital
             </Link>
             <span className="text-primary-700 select-none hidden sm:inline" aria-hidden>
               |

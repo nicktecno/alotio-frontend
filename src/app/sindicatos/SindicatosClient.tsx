@@ -468,6 +468,42 @@ export default function SindicatosClient() {
               </Link>
             </div>
           </div>
+
+          {/* GUIA EDITORIAL SOBRE REPRESENTAÇÃO SINDICAL E ASSOCIATIVA */}
+          <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 space-y-5">
+            <h2 className="font-heading text-2xl font-bold text-gray-900">
+              O Papel dos Sindicatos, Associações e Cooperativas no Transporte Escolar Brasileiro
+            </h2>
+            <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
+              Os sindicatos, federações, associações e cooperativas de transporte escolar desempenham uma função
+              institucional indispensável para a segurança viária e a valorização profissional da categoria em todo o
+              Brasil. Além de dialogar com prefeituras, câmaras municipais, secretarias de mobilidade e DETRANs sobre
+              prazos de vistoria, vida útil da frota e combate ao transporte clandestino, essas entidades apoiam
+              diretamente o condutor autônomo na sua regularização documental.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-5 pt-2">
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h3 className="font-heading font-bold text-emerald-900 mb-2">
+                  Para Pais e Escolas: Verificação de Idoneidade
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Consultar o sindicato ou associação de transporte escolar do seu município é uma excelente forma de
+                  confirmar se o transportador segue o código de ética da categoria, possui alvará ativo e participa de
+                  campanhas periódicas de atualização e direção defensiva.
+                </p>
+              </div>
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h3 className="font-heading font-bold text-emerald-900 mb-2">
+                  Para Transportadores: Apoio Jurídico e Convênios
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Transportadores filiados contam com orientação para renovação de alvará, emissão de certidões,
+                  modelos padronizados de contrato anual de prestação de serviços, tabelas referenciais de custos
+                  operacionais e convênios com oficinas, autopeças e cursos do SEST SENAT.
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
 

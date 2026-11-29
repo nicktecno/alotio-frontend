@@ -22,6 +22,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const localItem = findSindicatoByIdOrSlug(slug);
 
+  let hasStore = false;
   let title = 'Sindicato ou Associação de Transporte Escolar | Alô Tio';
   let description =
     'Informações de contato, diretoria, vistorias e serviços para condutores de transporte escolar.';
@@ -56,6 +57,7 @@ export async function generateMetadata({
     if (res.ok) {
       const store = await res.json();
       if (store && store.type === 'SINDICATO') {
+        hasStore = true;
         const cityName = store.city?.name ? ` em ${store.city.name}` : '';
         title = `${store.displayName}${cityName} | Entidade Parceira Alô Tio`;
         if (store.bio) description = store.bio.slice(0, 160);
@@ -74,6 +76,10 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `${siteUrl}/sindicatos/${slug}` },
+    robots: {
+      index: Boolean(localItem || hasStore),
+      follow: true,
+    },
     openGraph: {
       title,
       description,
