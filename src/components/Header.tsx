@@ -2,13 +2,138 @@
 
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
+
+type DropdownKey = 'ferramentas' | 'parceiros';
+
+interface DropdownItem {
+  href: string;
+  icon: string;
+  title: string;
+  description: string;
+}
+
+const FERRAMENTAS_ITEMS: DropdownItem[] = [
+  {
+    href: '/ferramentas/calculadora-mensalidade',
+    icon: '🧮',
+    title: 'Calculadora de Custos',
+    description: 'Calcule a mensalidade ideal da van',
+  },
+  {
+    href: '/ferramentas/cartao-digital',
+    icon: '🪪',
+    title: 'Cartão Digital',
+    description: 'Gere seu cartão de divulgação',
+  },
+];
+
+const PARCEIROS_ITEMS: DropdownItem[] = [
+  {
+    href: '/sindicatos',
+    icon: '🏛️',
+    title: 'Sindicatos & Associações',
+    description: 'Entidades de transporte escolar',
+  },
+  {
+    href: '/lojas',
+    icon: '🏪',
+    title: 'Lojas de Vans & Peças',
+    description: 'Veículos, peças e acessórios',
+  },
+  {
+    href: '/escolas-parceiras',
+    icon: '🏫',
+    title: 'Escolas Parceiras',
+    description: 'Instituições e benefícios',
+  },
+];
+
+function NavDropdown({
+  label,
+  dropdownKey,
+  items,
+  isActive,
+  isOpen,
+  onOpen,
+  onClose,
+  onToggle,
+}: {
+  label: string;
+  dropdownKey: DropdownKey;
+  items: DropdownItem[];
+  isActive: boolean;
+  isOpen: boolean;
+  onOpen: (key: DropdownKey) => void;
+  onClose: () => void;
+  onToggle: (key: DropdownKey) => void;
+}) {
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => onOpen(dropdownKey)}
+      onMouseLeave={onClose}
+    >
+      <button
+        type="button"
+        onClick={() => onToggle(dropdownKey)}
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm whitespace-nowrap shrink-0 transition cursor-pointer ${
+          isActive || isOpen
+            ? 'bg-primary-800/80 text-white font-semibold'
+            : 'text-primary-100 hover:text-white hover:bg-primary-600/50 font-medium'
+        }`}
+      >
+        <span>{label}</span>
+        <svg
+          className={`w-3.5 h-3.5 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      {isOpen && (
+        <div className="absolute left-0 top-full pt-2 z-50">
+          <div
+            role="menu"
+            className="bg-white text-gray-800 rounded-xl shadow-xl border border-gray-100 py-2 w-64"
+          >
+            {items.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                role="menuitem"
+                onClick={onClose}
+                className="flex items-start gap-3 px-4 py-2.5 text-sm text-gray-800 hover:bg-primary-50 hover:text-primary-700 transition group"
+              >
+                <span className="text-lg leading-none mt-0.5 shrink-0">{item.icon}</span>
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-snug">{item.title}</span>
+                  <span className="block text-xs text-gray-500 group-hover:text-primary-600/80 leading-snug mt-0.5">
+                    {item.description}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Header() {
   const { user, logout, checkAuth, isLoading } = useAuth();
   const [loaded, setLoaded] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -16,15 +141,44 @@ export default function Header() {
     checkAuth().then(() => setLoaded(true));
   }, [checkAuth]);
 
-  // Fecha o menu mobile quando a rota mudar
+  // Fecha o menu mobile e dropdowns quando a rota mudar
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setOpenDropdown(null);
   }, [pathname]);
+
+  // Fecha dropdown ao clicar fora ou pressionar Escape
+  useEffect(() => {
+    if (!openDropdown) return;
+
+    const handleMouseDown = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener('mousedown', handleMouseDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleMouseDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [openDropdown]);
 
   const handleLogout = async () => {
     setIsMobileMenuOpen(false);
     await logout();
     router.push('/');
+  };
+
+  const toggleDropdown = (key: DropdownKey) => {
+    setOpenDropdown((prev) => (prev === key ? null : key));
   };
 
   const panelHref =
@@ -34,10 +188,21 @@ export default function Header() {
         ? '/lojista'
         : '/dashboard';
 
+  const isTiosActive = pathname === '/tios' || pathname.startsWith('/tios/');
+  const isGuiasActive = pathname === '/guias' || pathname.startsWith('/guias/');
+  const isFerramentasActive = pathname.startsWith('/ferramentas');
+  const isParceirosActive =
+    pathname === '/sindicatos' ||
+    pathname.startsWith('/sindicatos/') ||
+    pathname === '/lojas' ||
+    pathname.startsWith('/lojas/') ||
+    pathname === '/escolas-parceiras' ||
+    pathname.startsWith('/escolas-parceiras/');
+
   return (
     <header className="bg-primary-700 shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-16 gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <img
@@ -48,11 +213,15 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+          <nav
+            ref={navRef}
+            aria-label="Navegação principal"
+            className="hidden lg:flex items-center gap-1 xl:gap-1.5"
+          >
             <Link
               href="/tios"
-              className={`px-3 py-1.5 rounded-lg text-sm transition ${
-                pathname === '/tios' || pathname.startsWith('/tios/')
+              className={`px-3 py-1.5 rounded-lg text-sm whitespace-nowrap shrink-0 transition ${
+                isTiosActive
                   ? 'bg-primary-800/80 text-white font-semibold'
                   : 'text-primary-100 hover:text-white hover:bg-primary-600/50 font-medium'
               }`}
@@ -61,126 +230,96 @@ export default function Header() {
             </Link>
 
             <Link
-              href="/lojas"
-              className={`px-3 py-1.5 rounded-lg text-sm transition ${
-                pathname === '/lojas' || pathname.startsWith('/lojas/')
-                  ? 'bg-primary-800/80 text-white font-semibold'
-                  : 'text-primary-100 hover:text-white hover:bg-primary-600/50 font-medium'
-              }`}
-            >
-              Lojas
-            </Link>
-
-            <Link
-              href="/escolas-parceiras"
-              className={`px-3 py-1.5 rounded-lg text-sm transition ${
-                pathname === '/escolas-parceiras' || pathname.startsWith('/escolas-parceiras/')
-                  ? 'bg-primary-800/80 text-white font-semibold'
-                  : 'text-primary-100 hover:text-white hover:bg-primary-600/50 font-medium'
-              }`}
-            >
-              Escolas Parceiras
-            </Link>
-
-            <Link
-              href="/sindicatos"
-              className={`px-3 py-1.5 rounded-lg text-sm transition ${
-                pathname === '/sindicatos' || pathname.startsWith('/sindicatos/')
-                  ? 'bg-primary-800/80 text-white font-semibold'
-                  : 'text-primary-100 hover:text-white hover:bg-primary-600/50 font-medium'
-              }`}
-            >
-              Sindicatos & Associações
-            </Link>
-
-            <Link
               href="/guias"
-              className={`px-3 py-1.5 rounded-lg text-sm transition ${
-                pathname === '/guias' || pathname.startsWith('/guias/')
+              className={`px-3 py-1.5 rounded-lg text-sm whitespace-nowrap shrink-0 transition ${
+                isGuiasActive
                   ? 'bg-primary-800/80 text-white font-semibold'
                   : 'text-primary-100 hover:text-white hover:bg-primary-600/50 font-medium'
               }`}
             >
-              Guias & Legislação
+              Guias & Dicas
             </Link>
 
-            <Link
-              href="/ferramentas/calculadora-mensalidade"
-              className={`px-3 py-1.5 rounded-lg text-sm transition ${
-                pathname.startsWith('/ferramentas')
-                  ? 'bg-primary-800/80 text-white font-semibold'
-                  : 'text-primary-100 hover:text-white hover:bg-primary-600/50 font-medium'
-              }`}
-            >
-              Calculadora
-            </Link>
+            <NavDropdown
+              label="Ferramentas"
+              dropdownKey="ferramentas"
+              items={FERRAMENTAS_ITEMS}
+              isActive={isFerramentasActive}
+              isOpen={openDropdown === 'ferramentas'}
+              onOpen={setOpenDropdown}
+              onClose={() => setOpenDropdown(null)}
+              onToggle={toggleDropdown}
+            />
+
+            <NavDropdown
+              label="Parceiros"
+              dropdownKey="parceiros"
+              items={PARCEIROS_ITEMS}
+              isActive={isParceirosActive}
+              isOpen={openDropdown === 'parceiros'}
+              onOpen={setOpenDropdown}
+              onClose={() => setOpenDropdown(null)}
+              onToggle={toggleDropdown}
+            />
 
             <Link
               href="/seguro"
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 border transition ${
                 pathname === '/seguro'
-                  ? 'bg-primary-800/80 text-amber-300 font-bold'
-                  : 'text-amber-300 hover:text-amber-200 hover:bg-primary-600/50 font-semibold'
+                  ? 'bg-amber-400/25 border-amber-300/50 text-amber-200 font-bold'
+                  : 'bg-amber-400/15 border-amber-300/30 text-amber-300 hover:bg-amber-400/25 hover:text-amber-200'
               }`}
             >
-              <span>🛡️</span>
+              <span aria-hidden="true">🛡️</span>
               <span>Proteção Veicular</span>
             </Link>
-
-            {/* Divider */}
-            <div className="h-5 w-px bg-primary-600/60 mx-1.5 hidden lg:block" />
-
-            {loaded && !isLoading && (
-              <div className="flex items-center gap-2">
-                {user ? (
-                  <>
-                    {user.role === 'ADMIN' ? (
-                      <Link
-                        href="/admin"
-                        className="px-3 py-1.5 rounded-lg text-sm font-semibold bg-primary-800/90 text-white hover:bg-primary-900 transition"
-                      >
-                        Painel Admin
-                      </Link>
-                    ) : (
-                      <Link
-                        href={panelHref}
-                        className="px-3 py-1.5 rounded-lg text-sm font-semibold bg-primary-800/90 text-white hover:bg-primary-900 transition"
-                      >
-                        Meu Painel
-                      </Link>
-                    )}
-                    <button
-                      onClick={handleLogout}
-                      className="text-primary-200 hover:text-red-300 transition font-medium cursor-pointer text-sm px-2.5 py-1.5 rounded-lg hover:bg-primary-600/40"
-                    >
-                      Sair
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      href="/login"
-                      className="text-primary-100 hover:text-white hover:bg-primary-600/50 px-3 py-1.5 rounded-lg transition font-medium text-sm"
-                    >
-                      Entrar
-                    </Link>
-                    <Link
-                      href="/cadastro"
-                      className="bg-secondary hover:bg-secondary-600 text-white px-3.5 py-1.5 rounded-xl transition font-bold text-sm shadow-sm"
-                    >
-                      Cadastrar
-                    </Link>
-                  </>
-                )}
-              </div>
-            )}
           </nav>
 
+          {/* Desktop Auth Controls */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0 min-w-[140px] justify-end">
+            {loaded && !isLoading ? (
+              user ? (
+                <>
+                  <Link
+                    href={panelHref}
+                    className="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-primary-800/90 text-white hover:bg-primary-900 whitespace-nowrap shrink-0 transition"
+                  >
+                    {user.role === 'ADMIN' ? 'Painel Admin' : 'Meu Painel'}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="text-primary-200 hover:text-red-300 transition font-medium cursor-pointer text-sm px-2.5 py-1.5 rounded-lg hover:bg-primary-600/40 whitespace-nowrap shrink-0"
+                  >
+                    Sair
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="text-primary-100 hover:text-white hover:bg-primary-600/50 px-3 py-1.5 rounded-lg transition font-medium text-sm whitespace-nowrap shrink-0"
+                  >
+                    Entrar
+                  </Link>
+                  <Link
+                    href="/cadastro"
+                    className="bg-secondary hover:bg-secondary-600 text-white px-3.5 py-1.5 rounded-xl transition font-bold text-sm shadow-sm whitespace-nowrap shrink-0"
+                  >
+                    Cadastrar
+                  </Link>
+                </>
+              )
+            ) : (
+              <div className="h-8 w-[140px]" aria-hidden="true" />
+            )}
+          </div>
+
           {/* Mobile Actions: Botão de ação rápida + Botão Sanduíche */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden shrink-0">
             <Link
               href={user ? panelHref : '/login'}
-              className="bg-secondary hover:bg-secondary-600 text-white px-3 py-1.5 rounded-lg transition text-xs font-semibold"
+              className="bg-secondary hover:bg-secondary-600 text-white px-3 py-1.5 rounded-lg transition text-xs font-semibold whitespace-nowrap"
             >
               {user ? 'Painel' : 'Entrar'}
             </Link>
@@ -207,66 +346,79 @@ export default function Header() {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-primary-600/80 bg-primary-800 px-4 py-4 space-y-1 shadow-2xl">
-          <Link
-            href="/tios"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
-          >
-            <span className="text-lg">🚐</span>
-            <span>Encontrar transporte escolar</span>
-          </Link>
-          <Link
-            href="/lojas"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
-          >
-            <span className="text-lg">🏪</span>
-            <span>Lojas</span>
-          </Link>
-          <Link
-            href="/escolas-parceiras"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
-          >
-            <span className="text-lg">🏫</span>
-            <span>Escolas parceiras</span>
-          </Link>
-          <Link
-            href="/sindicatos"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
-          >
-            <span className="text-lg">🏛️</span>
-            <span>Sindicatos & Associações</span>
-          </Link>
-          <Link
-            href="/guias"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
-          >
-            <span className="text-lg">📚</span>
-            <span>Guias & Legislação</span>
-          </Link>
-          <Link
-            href="/ferramentas/calculadora-mensalidade"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
-          >
-            <span className="text-lg">🧮</span>
-            <span>Calculadora de Custos</span>
-          </Link>
-          <Link
-            href="/seguro"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-orange-400 hover:text-orange-300 hover:bg-primary-700 font-semibold transition"
-          >
-            <span className="text-lg">🛡️</span>
-            <span>Proteção Veicular</span>
-          </Link>
+        <div className="lg:hidden border-t border-primary-600/80 bg-primary-800 px-4 py-4 space-y-4 shadow-2xl">
+          <div>
+            <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-primary-300">
+              Navegação
+            </p>
+            <div className="space-y-1">
+              <Link
+                href="/tios"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
+              >
+                <span className="text-lg">🚐</span>
+                <span>Encontrar transporte escolar</span>
+              </Link>
+              <Link
+                href="/seguro"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-amber-300 hover:text-amber-200 hover:bg-primary-700 font-semibold transition"
+              >
+                <span className="text-lg">🛡️</span>
+                <span>Proteção Veicular</span>
+              </Link>
+            </div>
+          </div>
+
+          <div>
+            <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-primary-300">
+              Ferramentas & Conteúdo
+            </p>
+            <div className="space-y-1">
+              <Link
+                href="/guias"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
+              >
+                <span className="text-lg">📚</span>
+                <span>Guias & Dicas</span>
+              </Link>
+              {FERRAMENTAS_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
+                >
+                  <span className="text-lg">{item.icon}</span>
+                  <span>{item.title}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-primary-300">
+              Rede & Parceiros
+            </p>
+            <div className="space-y-1">
+              {PARCEIROS_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-100 hover:text-white hover:bg-primary-700 font-medium transition"
+                >
+                  <span className="text-lg">{item.icon}</span>
+                  <span>{item.title}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
 
           {/* Seção de Autenticação no Mobile */}
-          <div className="pt-4 mt-3 border-t border-primary-600/60">
+          <div className="pt-4 border-t border-primary-600/60">
             {loaded && !isLoading && (
               <>
                 {user ? (
