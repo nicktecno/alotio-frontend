@@ -7,6 +7,8 @@ import { MdMyLocation } from 'react-icons/md';
 import toast from 'react-hot-toast';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import { api, assetUrl, ApiError } from '@/lib/api';
 import { useStates, useCities, useSchools, useNeighborhoods } from '@/lib/swr';
 import type { TioPublicView, PaginatedResponse } from '@/types';
@@ -687,6 +689,13 @@ export default function TiosSearchClient({
             )}
           </>
         ) : null}
+
+        <AdSlot
+          slot={ADSENSE_SLOTS.listingBottom}
+          format="horizontal"
+          containerClassName="w-full"
+          className="mt-10"
+        />
       </main>
       <Footer />
     </div>

@@ -1,8 +1,11 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
+import { ADSENSE_SLOTS, hasDedicatedInArticleSlot } from '@/lib/adsense';
 import { ARTICLES, getArticleBySlug, getAllArticleSlugs } from '@/lib/articles-data';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
@@ -45,6 +48,16 @@ export default async function GuiaSlugPage({ params }: Props) {
   if (!article) notFound();
 
   const relatedArticles = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const paragraphs = article.content.split('\n\n');
+  const midAdIndex =
+    paragraphs.length >= 8
+      ? paragraphs.findIndex(
+          (p, i) =>
+            i >= Math.floor(paragraphs.length * 0.4) &&
+            i <= paragraphs.length - 3 &&
+            p.trim().startsWith('## '),
+        )
+      : -1;
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -154,17 +167,29 @@ export default async function GuiaSlugPage({ params }: Props) {
         {/* Article Content */}
         <article className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-10 shadow-sm">
           <div className="space-y-6 text-gray-700 leading-relaxed text-base sm:text-lg">
-            {article.content.split('\n\n').map((paragraph, idx) => {
+            {paragraphs.map((paragraph, idx) => {
               const trimmed = paragraph.trim();
+              const midAd =
+                idx === midAdIndex ? (
+                  <AdSlot
+                    slot={ADSENSE_SLOTS.articleMid}
+                    layout={hasDedicatedInArticleSlot ? 'in-article' : undefined}
+                    format={hasDedicatedInArticleSlot ? 'fluid' : 'auto'}
+                    containerClassName="w-full"
+                    className="my-6 py-4 border-y border-gray-100"
+                  />
+                ) : null;
 
               if (trimmed.startsWith('## ')) {
                 return (
-                  <h2
-                    key={idx}
-                    className="font-heading text-2xl sm:text-3xl font-bold text-gray-900 pt-6 border-t border-gray-100"
-                  >
-                    {trimmed.replace('## ', '')}
-                  </h2>
+                  <Fragment key={idx}>
+                    {midAd}
+                    <h2
+                      className="font-heading text-2xl sm:text-3xl font-bold text-gray-900 pt-6 border-t border-gray-100"
+                    >
+                      {trimmed.replace('## ', '')}
+                    </h2>
+                  </Fragment>
                 );
               }
 
@@ -312,6 +337,13 @@ export default async function GuiaSlugPage({ params }: Props) {
             Buscar condutores
           </Link>
         </div>
+
+        <AdSlot
+          slot={ADSENSE_SLOTS.articleBottom}
+          format="horizontal"
+          containerClassName="w-full"
+          className="mt-10"
+        />
 
         {/* Related Articles */}
         <div className="mt-12">

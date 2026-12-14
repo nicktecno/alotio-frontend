@@ -6,6 +6,8 @@ import Link from 'next/link';
 import toast from 'react-hot-toast';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import { api, assetUrl } from '@/lib/api';
 import type { Store } from '@/types';
 import {
@@ -598,6 +600,13 @@ export default function SindicatoDetailClient() {
               </Link>
             </div>
           </div>
+
+          <AdSlot
+            slot={ADSENSE_SLOTS.listingBottom}
+            format="horizontal"
+            containerClassName="w-full"
+            className="my-6"
+          />
 
           {/* RELATED ENTITIES IN SAME UF */}
           {relatedEntities.length > 0 && (

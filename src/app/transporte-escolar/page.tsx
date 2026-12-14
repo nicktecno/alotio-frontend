@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { fetchAllCitiesWithTios } from '@/lib/seo-transporte-api';
 import { SEO_CORE_KEYWORDS } from '@/lib/seo-keywords';
@@ -109,6 +111,13 @@ export default async function TransporteEscolarHubPage() {
         {cities.length === 0 && (
           <p className="text-gray-500">Não foi possível carregar as cidades agora. Tente a busca em /tios.</p>
         )}
+
+        <AdSlot
+          slot={ADSENSE_SLOTS.listingBottom}
+          format="horizontal"
+          containerClassName="w-full"
+          className="my-8"
+        />
 
         {/* Guia Editorial Completo no Hub de Transporte Escolar */}
         <section className="mt-14 space-y-6 border-t border-gray-200 pt-10">

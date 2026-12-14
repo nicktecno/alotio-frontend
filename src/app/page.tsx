@@ -7,6 +7,7 @@ import PartnerSchoolsCarousel from '@/components/PartnerSchoolsCarousel';
 import ProductCarousel from '@/components/ProductCarousel';
 import AdSlot from '@/components/AdSlot';
 import HomeToolsSection from '@/components/HomeToolsSection';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import { ARTICLES } from '@/lib/articles-data';
 import { SEO_SITE_DESCRIPTION, SEO_SITE_TITLE } from '@/lib/seo-copy';
 
@@ -298,7 +299,7 @@ export default function Home() {
         </section>
 
         <AdSlot
-          slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID}
+          slot={ADSENSE_SLOTS.homeMid}
           format="horizontal"
           className="py-8 bg-gray-50"
         />
@@ -467,7 +468,7 @@ export default function Home() {
         </section>
 
         <AdSlot
-          slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_BOTTOM}
+          slot={ADSENSE_SLOTS.homeBottom}
           format="horizontal"
           className="py-8 bg-white"
         />

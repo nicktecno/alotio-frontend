@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
 import DigitalCardGenerator from '@/components/DigitalCardGenerator';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
 
@@ -102,6 +104,13 @@ export default function CartaoDigitalPage() {
               Criar perfil no Alô Tio →
             </Link>
           </div>
+
+          <AdSlot
+            slot={ADSENSE_SLOTS.toolsBottom}
+            format="horizontal"
+            containerClassName="w-full"
+            className="mt-10"
+          />
 
           <article className="mt-12">
             <h2 className="font-heading text-2xl font-bold text-primary-900">

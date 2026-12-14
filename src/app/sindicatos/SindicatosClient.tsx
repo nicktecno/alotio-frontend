@@ -5,6 +5,8 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import { api, assetUrl } from '@/lib/api';
 import type { Store } from '@/types';
 import {
@@ -468,6 +470,13 @@ export default function SindicatosClient() {
               </Link>
             </div>
           </div>
+
+          <AdSlot
+            slot={ADSENSE_SLOTS.listingBottom}
+            format="horizontal"
+            containerClassName="w-full"
+            className="my-6"
+          />
 
           {/* GUIA EDITORIAL SOBRE REPRESENTAÇÃO SINDICAL E ASSOCIATIVA */}
           <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 space-y-5">

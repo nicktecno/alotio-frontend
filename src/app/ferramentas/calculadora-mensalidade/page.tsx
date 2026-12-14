@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
 import MonthlyFeeCalculator from '@/components/MonthlyFeeCalculator';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
 
@@ -100,6 +102,13 @@ export default function CalculadoraMensalidadePage() {
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 pb-16">
           <MonthlyFeeCalculator variant="full" />
+
+          <AdSlot
+            slot={ADSENSE_SLOTS.toolsBottom}
+            format="horizontal"
+            containerClassName="w-full"
+            className="mt-10"
+          />
 
           <article className="mt-12 prose prose-gray max-w-none">
             <h2 className="font-heading text-2xl font-bold text-primary-900">

@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { TioPublicCard } from '@/components/seo/TioPublicCard';
 import {
@@ -266,6 +268,13 @@ export default async function TransporteEscolarCidadePage({ params }: Props) {
             .
           </p>
         )}
+
+        <AdSlot
+          slot={ADSENSE_SLOTS.listingBottom}
+          format="horizontal"
+          containerClassName="w-full"
+          className="my-8"
+        />
 
         {/* Guia Editorial de Regulamentação e Contratação na Cidade */}
         <section className="mt-12 space-y-8 border-t border-gray-200 pt-10">

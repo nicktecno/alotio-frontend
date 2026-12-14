@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import { ARTICLES } from '@/lib/articles-data';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
@@ -96,6 +98,13 @@ export default function GuiasHubPage() {
             </article>
           ))}
         </div>
+
+        <AdSlot
+          slot={ADSENSE_SLOTS.listingBottom}
+          format="horizontal"
+          containerClassName="w-full"
+          className="mt-12"
+        />
 
         {/* Search CTA Box */}
         <div className="mt-16 rounded-2xl bg-gradient-to-r from-primary-800 to-primary-600 p-8 sm:p-12 text-white shadow-lg">

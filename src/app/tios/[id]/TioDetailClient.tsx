@@ -5,6 +5,8 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdSlot from '@/components/AdSlot';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import ImageLightbox from '@/components/ImageLightbox';
 import { api, assetUrl } from '@/lib/api';
 import type { TioPublicView } from '@/types';
@@ -375,6 +377,13 @@ export default function TioDetailPage({
             </div>
           </div>
         </div>
+
+        <AdSlot
+          slot={ADSENSE_SLOTS.profileBottom}
+          format="horizontal"
+          containerClassName="w-full"
+          className="mt-8"
+        />
       </main>
       <Footer />
 
