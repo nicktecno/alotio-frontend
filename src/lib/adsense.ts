@@ -3,7 +3,7 @@ export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || '';
 export const DEFAULT_AD_SLOT =
   process.env.NEXT_PUBLIC_ADSENSE_SLOT_DEFAULT ||
   process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID ||
-  '';
+  '2477477066';
 
 export const ADSENSE_SLOTS = {
   homeMid: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID || DEFAULT_AD_SLOT,
