@@ -366,7 +366,7 @@ export default function TioDetailPage({
                   <Link href="/guias/como-escolher-transporte-escolar-seguro" className="text-primary hover:underline">
                     📖 Ler checklist completo de segurança →
                   </Link>
-                  <Link href="/guias/contrato-transporte-escolar-clausulas-direitos" className="text-primary hover:underline">
+                  <Link href="/guias/contrato-transporte-escolar-cuidados" className="text-primary hover:underline">
                     📝 O que observar no contrato escolar →
                   </Link>
                   <Link href="/tios" className="text-primary hover:underline">

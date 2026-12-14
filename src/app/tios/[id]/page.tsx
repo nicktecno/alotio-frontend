@@ -11,13 +11,20 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
 /** ISR 30 dias (literal estático exigido pelo Next.js). */
 export const revalidate = 2_592_000;
 
-async function fetchTioServer(id: string): Promise<TioPublicView | null> {
+type TioServerResult =
+  | { status: 'ok'; tio: TioPublicView }
+  | { status: 'not_found' }
+  | { status: 'error' };
+
+async function fetchTioServer(id: string): Promise<TioServerResult> {
   try {
     const res = await fetch(`${apiUrl}/tios/${encodeURIComponent(id)}`, seoFetchInit());
-    if (!res.ok) return null;
-    return (await res.json()) as TioPublicView;
+    if (res.status === 404) return { status: 'not_found' };
+    if (!res.ok) return { status: 'error' };
+    const tio = (await res.json()) as TioPublicView;
+    return { status: 'ok', tio };
   } catch {
-    return null;
+    return { status: 'error' };
   }
 }
 
@@ -31,15 +38,24 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const tio = await fetchTioServer(id);
+  const result = await fetchTioServer(id);
 
-  if (!tio) {
+  if (result.status === 'not_found') {
     return {
       title: 'Transportador Escolar Não Encontrado',
       description: 'Encontre transporte escolar seguro e verificado no Alô Tio.',
       robots: { index: false, follow: true },
     };
   }
+
+  if (result.status === 'error') {
+    return {
+      title: 'Transportador Escolar',
+      description: 'Encontre transporte escolar seguro e verificado no Alô Tio.',
+    };
+  }
+
+  const { tio } = result;
 
   const cityName = tio.city?.name || '';
   const stateName = tio.city?.state?.uf || 'SP';
@@ -86,11 +102,11 @@ export default async function TioDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const tio = await fetchTioServer(id);
+  const result = await fetchTioServer(id);
 
-  if (!tio) {
+  if (result.status === 'not_found') {
     notFound();
   }
 
-  return <TioDetailClient initialTio={tio} />;
+  return <TioDetailClient initialTio={result.status === 'ok' ? result.tio : null} />;
 }

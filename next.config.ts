@@ -29,6 +29,31 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/guias/contrato-transporte-escolar-clausulas-direitos',
+        destination: '/guias/contrato-transporte-escolar-cuidados',
+        permanent: true,
+      },
+      {
+        source: '/guias/exigencias-legais-van-escolar-ctb',
+        destination: '/guias/legislacao-transporte-escolar-ctb',
+        permanent: true,
+      },
+      {
+        source: '/guias/manutencao-preventiva-van-escolar-vistoria',
+        destination: '/guias/checklist-vistoria-van-escolar-equipamentos-obrigatorios',
+        permanent: true,
+      },
+      {
+        source: '/guias/adaptacao-crianca-transporte-escolar-dicas',
+        destination: '/guias/adaptacao-escolar-e-primeira-viagem-de-van',
+        permanent: true,
+      },
+      {
+        source: '/guias/direitos-deveres-pais-transporte-escolar',
+        destination: '/guias/direitos-dos-pais-no-transporte-escolar',
+        permanent: true,
+      },
+      {
         source: '/api/:path*',
         destination: `${apiDestination}/api/:path*`,
         permanent: false,

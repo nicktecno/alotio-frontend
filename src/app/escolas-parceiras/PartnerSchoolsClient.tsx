@@ -119,10 +119,10 @@ export default function PartnerSchoolsClient() {
             </div>
 
             <div className="flex flex-wrap gap-4 pt-3 border-t border-gray-100 text-xs sm:text-sm font-semibold">
-              <Link href="/guias/adaptacao-crianca-transporte-escolar-dicas" className="text-primary hover:underline">
+              <Link href="/guias/adaptacao-escolar-e-primeira-viagem-de-van" className="text-primary hover:underline">
                 👶 Guia: Adaptação da criança na van escolar →
               </Link>
-              <Link href="/guias/direitos-deveres-pais-transporte-escolar" className="text-primary hover:underline">
+              <Link href="/guias/direitos-dos-pais-no-transporte-escolar" className="text-primary hover:underline">
                 📋 Direitos e deveres dos pais no transporte escolar →
               </Link>
               <Link href="/tios" className="text-primary hover:underline">

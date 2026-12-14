@@ -277,10 +277,10 @@ export default function LojasClient() {
             </div>
 
             <div className="flex flex-wrap gap-4 pt-3 border-t border-gray-100 text-xs sm:text-sm font-semibold">
-              <Link href="/guias/manutencao-preventiva-van-escolar-vistoria" className="text-primary hover:underline">
+              <Link href="/guias/checklist-vistoria-van-escolar-equipamentos-obrigatorios" className="text-primary hover:underline">
                 🔧 Guia Completo de Manutenção Preventiva para Vistoria →
               </Link>
-              <Link href="/guias/exigencias-legais-van-escolar-ctb" className="text-primary hover:underline">
+              <Link href="/guias/legislacao-transporte-escolar-ctb" className="text-primary hover:underline">
                 ⚖️ Exigências Legais do CTB para Vans Escolares →
               </Link>
               <Link href="/ferramentas/calculadora-mensalidade" className="text-primary hover:underline">

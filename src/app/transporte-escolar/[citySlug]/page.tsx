@@ -342,7 +342,7 @@ export default async function TransporteEscolarCidadePage({ params }: Props) {
                     O transporte escolar privado funciona sob regime de reserva anual ou semestral de vaga. Na maioria
                     dos contratos em {city.name}, o valor anual do serviço é dividido em 12 parcelas mensais iguais
                     (incluindo janeiro, julho e dezembro). Certifique-se de registrar todas as condições em um{' '}
-                    <Link href="/guias/contrato-transporte-escolar-clausulas-direitos" className="text-primary font-semibold hover:underline">
+                    <Link href="/guias/contrato-transporte-escolar-cuidados" className="text-primary font-semibold hover:underline">
                       contrato de transporte escolar escrito
                     </Link>
                     .
@@ -369,7 +369,7 @@ export default async function TransporteEscolarCidadePage({ params }: Props) {
                 📖 Guia: Como escolher transporte escolar seguro →
               </Link>
               <Link
-                href="/guias/exigencias-legais-van-escolar-ctb"
+                href="/guias/legislacao-transporte-escolar-ctb"
                 className="text-sm font-semibold text-primary hover:underline"
               >
                 ⚖️ Exigências do CTB para Vans Escolares →
