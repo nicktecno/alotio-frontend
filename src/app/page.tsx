@@ -128,8 +128,14 @@ export default function Home() {
           </div>
         </section>
 
+        <AdSlot
+          slot={ADSENSE_SLOTS.homeTop}
+          format="auto"
+          className="pt-6 pb-2 bg-gray-50"
+        />
+
         {/* Features */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-14 sm:py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold text-center text-primary-900 mb-12 font-heading">
               Como funciona
@@ -300,7 +306,7 @@ export default function Home() {
 
         <AdSlot
           slot={ADSENSE_SLOTS.homeMid}
-          format="horizontal"
+          format="auto"
           className="py-8 bg-gray-50"
         />
 
@@ -469,7 +475,7 @@ export default function Home() {
 
         <AdSlot
           slot={ADSENSE_SLOTS.homeBottom}
-          format="horizontal"
+          format="auto"
           className="py-8 bg-white"
         />
 

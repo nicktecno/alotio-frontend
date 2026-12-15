@@ -36,22 +36,50 @@ export default function AdSlot({
     const insEl = insRef.current;
     if (!insEl || insEl.getAttribute('data-adsbygoogle-status')) return;
 
-    try {
-      const consent =
-        typeof window !== 'undefined'
-          ? window.localStorage.getItem('alotio-cookie-consent')
-          : null;
-      const win = window as unknown as {
-        adsbygoogle?: unknown[] & { requestNonPersonalizedAds?: number };
-      };
-      win.adsbygoogle = win.adsbygoogle || [];
-      if (consent !== 'accepted') {
-        win.adsbygoogle.requestNonPersonalizedAds = 1;
+    let cancelled = false;
+    let observer: ResizeObserver | null = null;
+    let rafId: number | null = null;
+
+    const pushAd = () => {
+      if (cancelled) return true;
+      const el = insRef.current;
+      if (!el || el.getAttribute('data-adsbygoogle-status')) return true;
+      if (el.offsetWidth === 0) return false;
+
+      try {
+        const consent =
+          typeof window !== 'undefined'
+            ? window.localStorage.getItem('alotio-cookie-consent')
+            : null;
+        const win = window as unknown as {
+          adsbygoogle?: unknown[] & { requestNonPersonalizedAds?: number };
+        };
+        win.adsbygoogle = win.adsbygoogle || [];
+        win.adsbygoogle.requestNonPersonalizedAds = consent === 'accepted' ? 0 : 1;
+        win.adsbygoogle.push({});
+      } catch {
+        // Bloqueadores de anúncio podem impedir o carregamento — o slot apenas fica vazio.
       }
-      win.adsbygoogle.push({});
-    } catch {
-      // Bloqueadores de anúncio podem impedir o carregamento — o slot apenas fica vazio.
-    }
+      return true;
+    };
+
+    rafId = window.requestAnimationFrame(() => {
+      if (!pushAd() && typeof ResizeObserver !== 'undefined' && insRef.current) {
+        observer = new ResizeObserver(() => {
+          if (pushAd()) {
+            observer?.disconnect();
+            observer = null;
+          }
+        });
+        observer.observe(insRef.current);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+    };
   }, [slot, allowed, insKey]);
 
   if (!ADSENSE_CLIENT || !slot || !allowed) return null;
@@ -59,7 +87,7 @@ export default function AdSlot({
   const isInArticle = layout === 'in-article';
 
   return (
-    <div className={`ad-slot-container w-full overflow-hidden ${className}`}>
+    <div className={`ad-slot-container w-full ${className}`}>
       <div className={containerClassName}>
         <span className="block text-[10px] uppercase tracking-widest text-gray-400 mb-1 text-center">
           {label}
@@ -69,7 +97,7 @@ export default function AdSlot({
             key={insKey}
             ref={insRef}
             className="adsbygoogle block"
-            style={{ display: 'block', textAlign: 'center' }}
+            style={{ display: 'block', textAlign: 'center', width: '100%' }}
             data-ad-layout="in-article"
             data-ad-format="fluid"
             data-ad-client={ADSENSE_CLIENT}
@@ -80,7 +108,7 @@ export default function AdSlot({
             key={insKey}
             ref={insRef}
             className="adsbygoogle block"
-            style={{ display: 'block' }}
+            style={{ display: 'block', width: '100%' }}
             data-ad-client={ADSENSE_CLIENT}
             data-ad-slot={slot}
             data-ad-format={format}

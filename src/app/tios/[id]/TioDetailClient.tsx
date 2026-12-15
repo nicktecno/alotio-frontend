@@ -174,7 +174,7 @@ export default function TioDetailPage({
             </div>
           </div>
 
-          <div className="p-8 space-y-8">
+          <div className="p-5 sm:p-8 space-y-8">
             {/* Bio */}
             {tio.bio && (
               <div>
@@ -308,6 +308,13 @@ export default function TioDetailPage({
               </div>
             )}
 
+            <AdSlot
+              slot={ADSENSE_SLOTS.profileTop}
+              format="auto"
+              containerClassName="w-full"
+              className="border-t border-gray-100 pt-6"
+            />
+
             {/* Avaliações — após demais dados do transportador */}
             <TioReviewsPanel
               profileId={tio.id}
@@ -380,7 +387,7 @@ export default function TioDetailPage({
 
         <AdSlot
           slot={ADSENSE_SLOTS.profileBottom}
-          format="horizontal"
+          format="auto"
           containerClassName="w-full"
           className="mt-8"
         />

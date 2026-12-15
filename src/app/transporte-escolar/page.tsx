@@ -85,6 +85,13 @@ export default async function TransporteEscolarHubPage() {
           Ir para a busca de tios
         </Link>
 
+        <AdSlot
+          slot={ADSENSE_SLOTS.listingTop}
+          format="auto"
+          containerClassName="w-full"
+          className="mb-10"
+        />
+
         <h2 className="font-heading text-xl font-semibold text-gray-900 mb-4">Cidades com transportadores</h2>
         <div className="space-y-8">
           {ufs.map((uf) => (
@@ -114,7 +121,7 @@ export default async function TransporteEscolarHubPage() {
 
         <AdSlot
           slot={ADSENSE_SLOTS.listingBottom}
-          format="horizontal"
+          format="auto"
           containerClassName="w-full"
           className="my-8"
         />

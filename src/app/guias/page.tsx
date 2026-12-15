@@ -56,6 +56,13 @@ export default function GuiasHubPage() {
           </p>
         </div>
 
+        <AdSlot
+          slot={ADSENSE_SLOTS.listingTop}
+          format="auto"
+          containerClassName="w-full"
+          className="mb-10"
+        />
+
         {/* Grid of Articles */}
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {ARTICLES.map((article) => (
@@ -101,7 +108,7 @@ export default function GuiasHubPage() {
 
         <AdSlot
           slot={ADSENSE_SLOTS.listingBottom}
-          format="horizontal"
+          format="auto"
           containerClassName="w-full"
           className="mt-12"
         />

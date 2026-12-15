@@ -262,6 +262,13 @@ export default function SindicatosClient() {
             )}
           </div>
 
+          <AdSlot
+            slot={ADSENSE_SLOTS.listingTop}
+            format="auto"
+            containerClassName="w-full"
+            className="my-2"
+          />
+
           {/* REGISTERED STORES (IF ANY MATCHING FILTER) */}
           {filteredPlatformStores.length > 0 && (
             <div className="space-y-4">
@@ -473,7 +480,7 @@ export default function SindicatosClient() {
 
           <AdSlot
             slot={ADSENSE_SLOTS.listingBottom}
-            format="horizontal"
+            format="auto"
             containerClassName="w-full"
             className="my-6"
           />

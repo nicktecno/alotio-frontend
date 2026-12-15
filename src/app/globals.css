@@ -58,6 +58,7 @@ body {
   background: var(--color-gray-50);
   color: var(--color-gray-800);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 .animate-slide-in-left {

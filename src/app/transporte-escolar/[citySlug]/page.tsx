@@ -197,6 +197,13 @@ export default async function TransporteEscolarCidadePage({ params }: Props) {
           </Link>
         </div>
 
+        <AdSlot
+          slot={ADSENSE_SLOTS.listingTop}
+          format="auto"
+          containerClassName="w-full"
+          className="mb-10"
+        />
+
         {tiosResult.data.length > 0 && (
           <section className="mb-12" aria-labelledby="tios-cidade-heading">
             <h2
@@ -271,7 +278,7 @@ export default async function TransporteEscolarCidadePage({ params }: Props) {
 
         <AdSlot
           slot={ADSENSE_SLOTS.listingBottom}
-          format="horizontal"
+          format="auto"
           containerClassName="w-full"
           className="my-8"
         />

@@ -107,7 +107,7 @@ export default function CartaoDigitalPage() {
 
           <AdSlot
             slot={ADSENSE_SLOTS.toolsBottom}
-            format="horizontal"
+            format="auto"
             containerClassName="w-full"
             className="mt-10"
           />

@@ -444,6 +444,13 @@ export default function SindicatoDetailClient() {
             </div>
           </div>
 
+          <AdSlot
+            slot={ADSENSE_SLOTS.listingTop}
+            format="auto"
+            containerClassName="w-full"
+            className="my-2"
+          />
+
           {/* DETAILED DESCRIPTION & ABOUT */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold font-heading text-gray-900 flex items-center gap-2">
@@ -603,7 +610,7 @@ export default function SindicatoDetailClient() {
 
           <AdSlot
             slot={ADSENSE_SLOTS.listingBottom}
-            format="horizontal"
+            format="auto"
             containerClassName="w-full"
             className="my-6"
           />

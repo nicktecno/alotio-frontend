@@ -164,6 +164,13 @@ export default async function GuiaSlugPage({ params }: Props) {
           </div>
         </header>
 
+        <AdSlot
+          slot={ADSENSE_SLOTS.articleTop}
+          format="auto"
+          containerClassName="w-full"
+          className="mb-8"
+        />
+
         {/* Article Content */}
         <article className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-10 shadow-sm">
           <div className="space-y-6 text-gray-700 leading-relaxed text-base sm:text-lg">
@@ -340,7 +347,7 @@ export default async function GuiaSlugPage({ params }: Props) {
 
         <AdSlot
           slot={ADSENSE_SLOTS.articleBottom}
-          format="horizontal"
+          format="auto"
           containerClassName="w-full"
           className="mt-10"
         />

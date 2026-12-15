@@ -431,6 +431,13 @@ export default function TiosSearchClient({
           )}
         </div>
 
+        <AdSlot
+          slot={ADSENSE_SLOTS.listingTop}
+          format="auto"
+          containerClassName="w-full"
+          className="mb-8"
+        />
+
         {/* Prompt */}
         {!hasSearched && !loading && (
           <div className="space-y-10">
@@ -692,7 +699,7 @@ export default function TiosSearchClient({
 
         <AdSlot
           slot={ADSENSE_SLOTS.listingBottom}
-          format="horizontal"
+          format="auto"
           containerClassName="w-full"
           className="mt-10"
         />
