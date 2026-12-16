@@ -11,11 +11,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * Shell 100% estático servido pela Edge CDN da Vercel.
- * Filtros de URL são lidos no client via useSearchParams em Suspense (0 CPU de Function).
+ * Shell 100% estático servido pela Edge CDN da Vercel (0 ISR Reads / 0 CPU).
+ * Filtros de URL são lidos no client via useSearchParams em Suspense.
  */
-export const revalidate = 2_592_000;
-
 export default function TiosPage() {
   return (
     <Suspense fallback={<Loading />}>

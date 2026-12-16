@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback, useRef, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { useSearchParams } from 'next/navigation';
 import { MdMyLocation } from 'react-icons/md';
 import toast from 'react-hot-toast';
@@ -172,14 +172,15 @@ export default function TiosSearchClient({
     loadingNeighborhoods,
   ]);
 
-  /** Resolve ?uf=SP para stateId */
+  /** Resolve ?uf=SP (ou sufixo -uf de ?cidade=sorocaba-sp) para stateId */
   useEffect(() => {
-    if (selectedState || loadingStates || !spUf || states.length === 0) return;
+    const effectiveUf = spUf || (spCidade.match(/-([a-z]{2})$/i)?.[1] ?? '');
+    if (selectedState || loadingStates || !effectiveUf || states.length === 0) return;
     const match = states.find(
-      (s) => s.uf.toLowerCase() === spUf.toLowerCase(),
+      (s) => s.uf.toLowerCase() === effectiveUf.toLowerCase(),
     );
     if (match) setSelectedState(match.id);
-  }, [states, loadingStates, spUf, selectedState]);
+  }, [states, loadingStates, spUf, spCidade, selectedState]);
 
   /** Resolve ?cidade=slug para cityId */
   useEffect(() => {

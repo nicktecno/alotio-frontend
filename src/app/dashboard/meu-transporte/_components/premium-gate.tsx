@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import Loading from '@/components/Loading';
 import { useMyProfile, useMySubscription } from '@/lib/swr';
 import { MeuTransporteNoProfile } from './no-profile';

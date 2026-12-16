@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { TioProfileForm } from '@/app/dashboard/perfil/_components/TioProfileForm';
 
 export default function CadastroPage() {

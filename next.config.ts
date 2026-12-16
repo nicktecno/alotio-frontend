@@ -5,6 +5,9 @@ const apiDestination =
   'https://api.alotio.com.br';
 
 const nextConfig: NextConfig = {
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     root: __dirname,
   },
@@ -51,6 +54,11 @@ const nextConfig: NextConfig = {
       {
         source: '/guias/direitos-deveres-pais-transporte-escolar',
         destination: '/guias/direitos-dos-pais-no-transporte-escolar',
+        permanent: true,
+      },
+      {
+        source: '/transporte-escolar/:citySlug/bairro/:bairroSlug',
+        destination: '/tios?cidade=:citySlug&bairro=:bairroSlug',
         permanent: true,
       },
       {

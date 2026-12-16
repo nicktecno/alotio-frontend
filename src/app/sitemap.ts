@@ -8,8 +8,8 @@ import { SINDICATOS_LIST } from '@/data/sindicatos-list';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
 
-/** Regenera o sitemap no máximo a cada 30 dias (literal estático exigido pelo Next.js). */
-export const revalidate = 2_592_000;
+/** Sitemap estático gerado no build (0 ISR Reads / Writes). */
+export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [

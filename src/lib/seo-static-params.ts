@@ -9,9 +9,7 @@
 import {
   fetchAllApprovedTioIds,
   fetchAllCitiesWithTios,
-  fetchNeighborhoodsForCity,
 } from '@/lib/seo-transporte-api';
-import { neighborhoodSlug } from '@/lib/slug';
 
 function cap(raw: string | undefined, fallback: number): number {
   const n = Number(raw);
@@ -19,8 +17,7 @@ function cap(raw: string | undefined, fallback: number): number {
 }
 
 const MAX_CITY_PATHS = cap(process.env.SEO_PRERENDER_MAX_CITIES, 2_000);
-const MAX_BAIRRO_PATHS = cap(process.env.SEO_PRERENDER_MAX_BAIRROS, 20_000);
-const MAX_TIO_PATHS = cap(process.env.SEO_PRERENDER_MAX_TIOS, 20_000);
+const MAX_TIO_PATHS = cap(process.env.SEO_PRERENDER_MAX_TIOS, 0);
 
 export async function cityStaticParams(): Promise<{ citySlug: string }[]> {
   const cities = await fetchAllCitiesWithTios();
@@ -29,16 +26,8 @@ export async function cityStaticParams(): Promise<{ citySlug: string }[]> {
     .map((c) => ({ citySlug: c.slug }));
 }
 
-export async function bairroStaticParams(): Promise<
-  { citySlug: string; bairroSlug: string }[]
-> {
-  // Não pré-renderizamos milhares de páginas de bairros sem motoristas no build
-  // para evitar páginas superficiais (doorway pages) e acelerar o deploy.
-  // Bairros acessados sob demanda são renderizados via ISR com robots index: total > 0.
-  return [];
-}
-
 export async function tioStaticParams(): Promise<{ id: string }[]> {
+  if (MAX_TIO_PATHS <= 0) return [];
   const ids = await fetchAllApprovedTioIds();
   return ids.slice(0, MAX_TIO_PATHS).map((id) => ({ id }));
 }

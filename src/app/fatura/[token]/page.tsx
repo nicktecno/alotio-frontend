@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FaWhatsapp, FaCheckCircle, FaCopy, FaRegClock, FaShieldAlt } from 'react-icons/fa';

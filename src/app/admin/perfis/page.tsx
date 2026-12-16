@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { api, assetUrl } from '@/lib/api';
 import toast from 'react-hot-toast';
 import { ADMIN_LIST_PAGE_SIZE, type Profile } from '@/types';

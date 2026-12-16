@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import toast from 'react-hot-toast';
 import DigitalCardPreview from '@/components/DigitalCardPreview';
 import { api, assetUrl } from '@/lib/api';

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { useCallback, useEffect, useState } from 'react';
 import Loading from '@/components/Loading';
 import { api } from '@/lib/api';

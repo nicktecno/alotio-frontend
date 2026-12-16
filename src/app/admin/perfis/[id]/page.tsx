@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { api, assetUrl, ApiError } from '@/lib/api';
 import toast from 'react-hot-toast';
 import Loading from '@/components/Loading';

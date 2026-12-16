@@ -4,6 +4,7 @@ import { seoFetchInit } from '@/lib/seo-revalidate';
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
+const SLUG_REGEX = /^[a-z0-9-]{2,120}$/i;
 
 export const revalidate = 2_592_000;
 export const dynamicParams = true;
@@ -14,6 +15,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  if (!SLUG_REGEX.test(slug)) {
+    return {
+      title: 'Escola parceira | Alô Tio',
+      robots: { index: false, follow: true },
+    };
+  }
   try {
     const response = await fetch(`${apiUrl}/marketplace/stores/${encodeURIComponent(slug)}`, seoFetchInit());
     if (!response.ok) throw new Error('Not found');

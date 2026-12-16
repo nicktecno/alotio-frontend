@@ -3,7 +3,7 @@
  */
 import type { PaginatedResponse, TioPublicView } from '@/types';
 import { neighborhoodSlug } from '@/lib/slug';
-import { seoFetchInit } from '@/lib/seo-revalidate';
+import { staticFetchInit } from '@/lib/seo-revalidate';
 
 const apiBase = () =>
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
@@ -24,7 +24,7 @@ export type NeighborhoodSeo = {
 
 async function fetchJson<T>(url: string): Promise<T | null> {
   try {
-    const res = await fetch(url, seoFetchInit());
+    const res = await fetch(url, staticFetchInit());
     if (!res.ok) return null;
     return (await res.json()) as T;
   } catch {
@@ -153,7 +153,7 @@ export async function fetchTiosForGeo(filters: {
   try {
     const res = await fetch(
       `${apiBase()}/tios?${q.toString()}`,
-      seoFetchInit(),
+      staticFetchInit(),
     );
     if (!res.ok) return empty;
     const body = (await res.json()) as PaginatedResponse<TioPublicView>;

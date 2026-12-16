@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AdSlot from '@/components/AdSlot';
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   },
 };
 
-/** ISR 30 dias (literal estático exigido pelo Next.js). */
-export const revalidate = 2_592_000;
+/** Página estática gerada no build (SSG puro, 0 ISR). */
+export const dynamic = 'force-static';
 
 export default async function TransporteEscolarHubPage() {
   const cities = await fetchAllCitiesWithTios();

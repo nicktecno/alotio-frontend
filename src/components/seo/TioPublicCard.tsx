@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { assetUrl } from '@/lib/api';
 import type { TioPublicView } from '@/types';
 

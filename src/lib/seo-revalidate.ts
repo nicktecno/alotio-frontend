@@ -9,3 +9,8 @@ export const SEO_REVALIDATE_SEC = 2_592_000;
 export function seoFetchInit(): RequestInit {
   return { next: { revalidate: SEO_REVALIDATE_SEC } };
 }
+
+/** Fetch estático puro (build time) — não converte a rota em ISR. */
+export function staticFetchInit(): RequestInit {
+  return { cache: 'force-cache' };
+}

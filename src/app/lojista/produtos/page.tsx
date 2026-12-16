@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import toast from 'react-hot-toast';
 import { api, assetUrl } from '@/lib/api';
 import { compressImage } from '@/lib/compressImage';

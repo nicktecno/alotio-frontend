@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { notFound, redirect } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -21,8 +21,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
 
 type Props = { params: Promise<{ citySlug: string }> };
 
-/** ISR 30 dias (literal estático exigido pelo Next.js). */
-export const revalidate = 2_592_000;
+/** Páginas de cidade são pré-geradas em build time (SSG puro, 0 ISR). */
+export const dynamic = 'force-static';
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return cityStaticParams();
@@ -249,7 +250,11 @@ export default async function TransporteEscolarCidadePage({ params }: Props) {
                 return (
                   <li key={n.id}>
                     <Link
-                      href={`/transporte-escolar/${city.slug}/bairro/${slug}`}
+                      href={tiosSearchHref({
+                        uf: city.state.uf,
+                        cidade: city.slug,
+                        bairro: slug,
+                      })}
                       className="inline-block rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-800 transition hover:border-primary hover:text-primary"
                     >
                       {n.name}

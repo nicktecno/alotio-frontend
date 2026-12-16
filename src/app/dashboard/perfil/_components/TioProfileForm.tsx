@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useRef, useCallback } from 'react';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import { useStates, useCities, useSchools, useNeighborhoods, invalidateProfile } from '@/lib/swr';

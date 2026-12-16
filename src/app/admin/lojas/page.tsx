@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/AppLink';
 import toast from 'react-hot-toast';
 import { api } from '@/lib/api';
 import type { Store, StorePlan, StoreType } from '@/types';
