@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import SindicatoDetailClient from './SindicatoDetailClient';
-import { findSindicatoByIdOrSlug, SINDICATOS_LIST } from '@/data/sindicatos-list';
+import { findSindicatoByIdOrSlug } from '@/data/sindicatos-list';
 import { JsonLd } from '@/components/seo/JsonLd';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
+const SLUG_REGEX = /^[a-z0-9-]{2,140}$/i;
 
-export async function generateStaticParams() {
-  return SINDICATOS_LIST.map((s) => ({ slug: s.id }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -66,6 +66,10 @@ export default async function SindicatoDetailPage({
 }) {
   const { slug } = await params;
   const localItem = findSindicatoByIdOrSlug(slug);
+
+  if (!localItem && !SLUG_REGEX.test(slug)) {
+    notFound();
+  }
 
   const jsonLdData = localItem
     ? {

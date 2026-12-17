@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
   // Caching agressivo e imutável para arquivos estáticos públicos (imagens, ícones, fontes)
   // Evita revalidação contínua (max-age=0) na borda e nos navegadores
   async headers() {
+    const cdnCacheHeaders = [
+      {
+        key: 'Vercel-CDN-Cache-Control',
+        value: 'public, s-maxage=86400, stale-while-revalidate=604800',
+      },
+    ];
     return [
       {
         source: '/:all*(svg|jpg|jpeg|png|gif|ico|webp|avif|woff|woff2)',
@@ -24,6 +30,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      { source: '/tios/:id', headers: cdnCacheHeaders },
+      { source: '/sindicatos/:slug', headers: cdnCacheHeaders },
+      { source: '/lojas/:slug', headers: cdnCacheHeaders },
+      { source: '/escolas-parceiras/:slug', headers: cdnCacheHeaders },
     ];
   },
 

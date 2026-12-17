@@ -2,16 +2,13 @@ import { cache } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import TioDetailClient from './TioDetailClient';
-import { seoFetchInit } from '@/lib/seo-revalidate';
-import { tioStaticParams } from '@/lib/seo-static-params';
 import type { TioPublicView } from '@/types';
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** ISR 30 dias (literal estático exigido pelo Next.js). */
-export const revalidate = 2_592_000;
+export const dynamic = 'force-dynamic';
 
 type TioServerResult =
   | { status: 'ok'; tio: TioPublicView }
@@ -23,7 +20,7 @@ const fetchTioServer = cache(async function fetchTioServer(id: string): Promise<
     return { status: 'not_found' };
   }
   try {
-    const res = await fetch(`${apiUrl}/tios/${encodeURIComponent(id)}`, seoFetchInit());
+    const res = await fetch(`${apiUrl}/tios/${encodeURIComponent(id)}`, { cache: 'no-store' });
     if (res.status === 404) return { status: 'not_found' };
     if (!res.ok) return { status: 'error' };
     const tio = (await res.json()) as TioPublicView;
@@ -32,10 +29,6 @@ const fetchTioServer = cache(async function fetchTioServer(id: string): Promise<
     return { status: 'error' };
   }
 });
-
-export async function generateStaticParams() {
-  return tioStaticParams();
-}
 
 export async function generateMetadata({
   params,
