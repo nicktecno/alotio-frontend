@@ -120,12 +120,11 @@ export function suggestRegionalMonthlyFee(params: {
     headline = 'Custo elevado para a média deste local';
     guidance =
       'Evite cobrar abaixo do ponto de equilíbrio. Otimize a rota, aumente os assentos ocupados ou priorize escolas/bairros com maior poder aquisitivo.';
-  } else if (suggestedPerSeat < marketMin) {
+  } else if (suggestedPerSeat < marketIdeal * 0.9) {
     status = 'below_market';
     recommendedPrice = Math.max(marketIdeal, minSafePrice);
-    headline = 'Espaço para aumentar sua margem';
-    guidance =
-      'A renda média desta região comporta um valor acima do seu cálculo atual sem perder competitividade.';
+    headline = 'Você pode cobrar mais nesta região';
+    guidance = `Seu cálculo atual (${formatBrl(suggestedPerSeat)}) está abaixo da referência local de ${formatBrl(recommendedPrice)} — há espaço para aumentar sua margem sem perder competitividade.`;
   } else if (suggestedPerSeat > marketMax) {
     status = 'above_market';
     recommendedPrice = Math.max(marketMax, minSafePrice);
@@ -134,7 +133,7 @@ export function suggestRegionalMonthlyFee(params: {
       'Para facilitar o fechamento com as famílias, tente aproximar do teto regional ou destaque diferenciais (monitor, ar-condicionado, contrato formal).';
   } else {
     status = 'in_range';
-    recommendedPrice = Math.max(roundTo5(suggestedPerSeat), minSafePrice);
+    recommendedPrice = Math.max(marketIdeal, minSafePrice);
     headline = 'Valor bem posicionado na região';
     guidance =
       'Sua mensalidade calculada está equilibrada entre os seus custos reais e o poder aquisitivo local.';

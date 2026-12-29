@@ -32,6 +32,10 @@ const HIDDEN_PREFIXES = [
 
 const HINT_STORAGE_KEY = 'alotio-assistant-hint-dismissed';
 const RESULTS_LIMIT = 6;
+/** Máximo de sugestões quando o usuário está filtrando por texto (lista completa sem filtro). */
+const SCHOOL_FILTERED_CHIP_LIMIT = 15;
+const CITY_CHIP_LIMIT = 10;
+const NEIGHBORHOOD_CHIP_LIMIT = 10;
 
 type Step =
   | 'state'
@@ -285,9 +289,11 @@ export default function TioSearchAssistant() {
         }
 
         setStep('school');
+        const schoolCountLabel =
+          schoolList.length === 1 ? '1 disponível' : `${schoolList.length} disponíveis`;
         appendMessage({
           sender: 'bot',
-          text: `Perfeito, ${city.name}/${state.uf}! Agora digite parte do nome da escola ou escolha uma opção abaixo (${schoolList.length} disponíveis):`,
+          text: `Perfeito, ${city.name}/${state.uf}! Agora digite parte do nome da escola ou escolha uma opção abaixo (${schoolCountLabel}):`,
         });
       } catch {
         appendMessage({
@@ -633,16 +639,16 @@ export default function TioSearchAssistant() {
       step === 'city' && q
         ? cities.filter((c) => norm(c.name).includes(q))
         : cities;
-    return list.slice(0, 10);
+    return list.slice(0, CITY_CHIP_LIMIT);
   }, [cities, inputValue, step]);
 
   const filteredSchools = useMemo(() => {
     const q = norm(inputValue);
-    const list =
-      step === 'school' && q
-        ? schools.filter((s) => norm(s.name).includes(q))
-        : schools;
-    return list.slice(0, 8);
+    if (step !== 'school') return schools;
+    if (!q) return schools;
+    return schools
+      .filter((s) => norm(s.name).includes(q))
+      .slice(0, SCHOOL_FILTERED_CHIP_LIMIT);
   }, [schools, inputValue, step]);
 
   const filteredNeighborhoods = useMemo(() => {
@@ -651,7 +657,7 @@ export default function TioSearchAssistant() {
       step === 'filter_neighborhood' && q
         ? neighborhoods.filter((nb) => norm(nb.name).includes(q))
         : neighborhoods;
-    return list.slice(0, 10);
+    return list.slice(0, NEIGHBORHOOD_CHIP_LIMIT);
   }, [neighborhoods, inputValue, step]);
 
   const placeholder =
@@ -894,7 +900,7 @@ export default function TioSearchAssistant() {
                 )}
 
                 {step === 'school' && filteredSchools.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="max-h-52 overflow-y-auto flex flex-wrap gap-1.5 pr-1">
                     {filteredSchools.map((s) => (
                       <button
                         key={s.id}
