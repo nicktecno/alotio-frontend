@@ -7,6 +7,7 @@ import Link from '@/components/AppLink';
 import { api, ApiError, assetUrl } from '@/lib/api';
 import { tiosSearchHref } from '@/lib/seo-search-url';
 import { neighborhoodSlug } from '@/lib/slug';
+import { lookupCep } from '@/lib/viacep';
 import type {
   City,
   Neighborhood,
@@ -26,6 +27,7 @@ const HIDDEN_PREFIXES = [
   '/redefinir-senha',
   '/contrato',
   '/fatura',
+  '/acompanhamento',
 ];
 
 const HINT_STORAGE_KEY = 'alotio-assistant-hint-dismissed';
@@ -74,38 +76,17 @@ function shouldHideOnPath(pathname: string | null): boolean {
   );
 }
 
-function AssistantAvatar({ size = 40 }: { size?: number }) {
+function AssistantAvatar({ className = 'h-11 w-11' }: { className?: string }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 64 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
+    <span
+      className={`block rounded-full overflow-hidden bg-gradient-to-b from-primary-200 via-primary-100 to-blue-100 shrink-0 ${className}`}
     >
-      <circle cx="32" cy="32" r="32" fill="#6842c2" />
-      <circle cx="32" cy="32" r="27" fill="#8257e5" />
-      {/* Mini van escolar */}
-      <rect x="13" y="23" width="38" height="20" rx="6" fill="#FFFFFF" />
-      <rect x="13" y="34" width="38" height="4" fill="#FCC434" />
-      {/* Janelas */}
-      <rect x="17" y="27" width="8" height="5.5" rx="1.5" fill="#C4A0F5" />
-      <rect x="27" y="27" width="8" height="5.5" rx="1.5" fill="#C4A0F5" />
-      <path d="M37 27H45C46.6 27 47.8 28.1 48 29.7V32.5H37V27Z" fill="#9871F5" />
-      {/* Farol */}
-      <circle cx="48.5" cy="38.5" r="1.7" fill="#04D361" />
-      {/* Rodas */}
-      <circle cx="22" cy="43" r="4.5" fill="#1F1833" />
-      <circle cx="22" cy="43" r="2" fill="#E6E6F0" />
-      <circle cx="42" cy="43" r="4.5" fill="#1F1833" />
-      <circle cx="42" cy="43" r="2" fill="#E6E6F0" />
-      {/* Sorriso / balão de chat sutil */}
-      <circle cx="49" cy="17" r="7" fill="#04D361" stroke="#FFFFFF" strokeWidth="2" />
-      <circle cx="46.5" cy="17" r="1.1" fill="#FFFFFF" />
-      <circle cx="49" cy="17" r="1.1" fill="#FFFFFF" />
-      <circle cx="51.5" cy="17" r="1.1" fill="#FFFFFF" />
-    </svg>
+      <img
+        src="/mascote-chat.png"
+        alt="Mascote Alô Tio"
+        className="h-full w-full object-cover object-top"
+      />
+    </span>
   );
 }
 
@@ -176,7 +157,7 @@ export default function TioSearchAssistant() {
       {
         id: makeId(),
         sender: 'bot',
-        text: 'Olá! 👋 Sou o assistente do Alô Tio. Posso encontrar o transporte escolar ideal para você! Em qual estado você está?',
+        text: 'Olá! 👋 Sou o assistente do Alô Tio. Posso encontrar o transporte escolar ideal para você! Digite seu CEP (ex.: 11045-001) ou escolha seu estado abaixo:',
       },
     ]);
 
@@ -508,6 +489,60 @@ export default function TioSearchAssistant() {
     }
 
     if (step === 'state') {
+      const cepDigits = raw.replace(/\D/g, '');
+      if (cepDigits.length === 8 && /^[\d\s-]+$/.test(raw)) {
+        appendMessage({ sender: 'user', text: `CEP: ${raw}` });
+        setInputValue('');
+        setBusy(true);
+        try {
+          const [via, stateList] = await Promise.all([
+            lookupCep(cepDigits),
+            ensureStatesLoaded(),
+          ]);
+          if (!via) {
+            appendMessage({
+              sender: 'bot',
+              text: 'Não encontrei esse CEP. Confira os números ou escolha seu estado abaixo:',
+            });
+            return;
+          }
+          const matchedState = stateList.find(
+            (s) => s.uf.toUpperCase() === via.uf.toUpperCase(),
+          );
+          if (!matchedState) {
+            appendMessage({
+              sender: 'bot',
+              text: `Encontrei ${via.localidade}/${via.uf} pelo CEP, mas ainda não há transportadores cadastrados lá.`,
+            });
+            return;
+          }
+          setSelectedState(matchedState);
+          const cityList = (await api.getCities(matchedState.id, true)) as City[];
+          setCities(cityList);
+          const cityNorm = norm(via.localidade);
+          const matchedCity =
+            cityList.find((c) => norm(c.name) === cityNorm) ??
+            cityList.find((c) => norm(c.name).includes(cityNorm));
+          if (!matchedCity) {
+            setStep('city');
+            appendMessage({
+              sender: 'bot',
+              text: `Encontrei ${via.localidade}/${via.uf} pelo CEP, mas sem transportadores nessa cidade. Escolha uma cidade de ${via.uf} abaixo:`,
+            });
+            return;
+          }
+          setSelectedCity(matchedCity);
+          appendMessage({
+            sender: 'bot',
+            text: `Encontrei pelo CEP: ${matchedCity.name}/${matchedState.uf}${via.bairro ? ` (bairro ${via.bairro})` : ''}!`,
+          });
+          await loadSchoolsForCity(matchedCity, matchedState);
+        } finally {
+          setBusy(false);
+        }
+        return;
+      }
+
       const exact = states.find((s) => norm(s.uf) === n || norm(s.name) === n);
       const partial = exact ?? states.find((s) => norm(s.name).includes(n));
       if (partial) {
@@ -621,7 +656,7 @@ export default function TioSearchAssistant() {
 
   const placeholder =
     step === 'state'
-      ? 'Digite a sigla ou nome do estado...'
+      ? 'Digite o CEP, sigla ou nome do estado...'
       : step === 'city'
         ? 'Digite o nome da cidade...'
         : step === 'school'
@@ -640,7 +675,7 @@ export default function TioSearchAssistant() {
   if (hidden) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-6 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3">
       {/* Janela de Chat */}
       {open && (
         <section
@@ -651,8 +686,8 @@ export default function TioSearchAssistant() {
           <header className="bg-gradient-to-r from-primary-700 to-primary px-4 py-3 text-white flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="relative shrink-0">
-                <AssistantAvatar size={38} />
-                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-secondary border-2 border-primary-700" />
+                <AssistantAvatar className="h-11 w-11 ring-2 ring-white/80" />
+                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-secondary border-2 border-primary-700" />
               </div>
               <div className="min-w-0">
                 <h2 className="font-heading text-base font-bold leading-tight truncate">
@@ -996,15 +1031,15 @@ export default function TioSearchAssistant() {
       )}
 
       {/* Balão de convite sutil + Avatar Flutuante */}
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-3">
         {!open && !hintDismissed && (
-          <div className="hidden sm:flex items-center gap-2 rounded-2xl rounded-br-sm border border-primary/20 bg-white px-3.5 py-2 shadow-lg max-w-[235px]">
+          <div className="flex items-center gap-2 rounded-2xl rounded-br-sm border border-primary/25 bg-white px-3.5 py-2 shadow-xl max-w-[195px] sm:max-w-[240px]">
             <button
               type="button"
               onClick={handleOpen}
               className="text-left text-xs font-semibold text-primary-900 leading-snug hover:text-primary transition"
             >
-              Precisa de transporte escolar? Posso buscar pra você!
+              Quer ajuda para achar um tio escolar?
             </button>
             <button
               type="button"
@@ -1021,18 +1056,23 @@ export default function TioSearchAssistant() {
           type="button"
           onClick={() => (open ? setOpen(false) : handleOpen())}
           aria-label={open ? 'Fechar assistente de busca' : 'Abrir assistente de busca'}
-          className="relative group flex h-14 w-14 items-center justify-center rounded-full shadow-xl ring-4 ring-white hover:scale-105 active:scale-95 transition-transform focus:outline-none focus:ring-primary/40"
+          className={`relative group flex items-center justify-center rounded-full hover:scale-105 active:scale-95 transition-transform focus:outline-none focus:ring-primary/40 ${
+            open
+              ? 'h-12 w-12 bg-primary-700 text-white shadow-xl ring-4 ring-white'
+              : 'h-[72px] w-[72px] sm:h-20 sm:w-20 shadow-2xl ring-4 ring-white border-2 border-primary-300'
+          }`}
         >
           {open ? (
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-700 text-white">
-              <MdClose className="text-2xl" />
-            </span>
+            <MdClose className="text-2xl" />
           ) : (
             <>
-              <AssistantAvatar size={56} />
-              <span className="absolute top-0 right-0 flex h-3.5 w-3.5">
+              <AssistantAvatar className="h-full w-full" />
+              <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-primary-700 text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap border border-white/80">
+                Buscar Tio
+              </span>
+              <span className="absolute top-0 right-0 flex h-4 w-4">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75" />
-                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-secondary border-2 border-white" />
+                <span className="relative inline-flex rounded-full h-4 w-4 bg-secondary border-2 border-white" />
               </span>
             </>
           )}

@@ -240,6 +240,121 @@ export interface MarketIncomeResponse {
   fonte: string;
 }
 
+export type ExpenseCategory =
+  | 'FUEL'
+  | 'MAINTENANCE'
+  | 'INSURANCE'
+  | 'MONITOR'
+  | 'TOLL_TAX'
+  | 'OTHER';
+
+export type TransportDocType =
+  | 'CNH'
+  | 'VISTORIA'
+  | 'ALVARA'
+  | 'SEGURO'
+  | 'TACOGRAFO'
+  | 'EXTINTOR'
+  | 'CURSO_ESCOLAR'
+  | 'OTHER';
+
+export interface CashflowResponse {
+  month: number;
+  year: number;
+  summary: {
+    receivedCents: number;
+    pendingCents: number;
+    expensesCents: number;
+    netProfitCents: number;
+    paidCount: number;
+    pendingCount: number;
+  };
+  byCategory: Array<{ category: ExpenseCategory; totalCents: number }>;
+  expenses: Array<{
+    id: string;
+    category: ExpenseCategory;
+    description: string;
+    amountCents: number;
+    expenseDate: string;
+    month: number;
+    year: number;
+    createdAt: string;
+  }>;
+}
+
+export interface DocumentAlertRow {
+  id: string;
+  type: TransportDocType;
+  label: string;
+  expiresAt: string;
+  notifyDaysBefore: number;
+  lastNotifiedAt: string | null;
+  notes: string | null;
+  daysRemaining: number;
+}
+
+export interface DailyRouteResponse {
+  date: string;
+  items: Array<{
+    parent: {
+      id: string;
+      fullName: string;
+      studentName: string | null;
+      shift: string | null;
+      whatsappPhone: string;
+      street: string;
+      streetNumber: string;
+      city: { name: string };
+      neighborhood: { name: string };
+      portalToken: string;
+    };
+    portalUrl: string;
+    status: {
+      absenceType: string | null;
+      absenceNote: string | null;
+      absenceReportedAt: string | null;
+      boardingStatus: string | null;
+      boardingUpdatedAt: string | null;
+    } | null;
+  }>;
+}
+
+export interface PublicParentPortalResponse {
+  date: string;
+  parent: {
+    fullName: string;
+    studentName: string | null;
+    shift: string | null;
+    neighborhood: string | null;
+    city: string | null;
+  };
+  transportador: {
+    id: string;
+    displayName: string;
+    prefixo: string;
+    phone: string | null;
+    avatarUrl: string | null;
+    cityName: string;
+    stateUf: string;
+  };
+  status: {
+    absenceType: string | null;
+    absenceNote: string | null;
+    absenceReportedAt: string | null;
+    boardingStatus: string | null;
+    boardingUpdatedAt: string | null;
+  } | null;
+  pendingTuitions: Array<{
+    id: string;
+    month: number;
+    year: number;
+    amountCents: number;
+    dueDay: number;
+    publicToken: string;
+    invoiceUrl: string;
+  }>;
+}
+
 export const api = {
   // Auth
   register: (data: { email: string; password: string; role?: string }) =>
@@ -1034,6 +1149,67 @@ export const api = {
     request(`/admin/products/${id}/unblock`, { method: 'POST' }),
   adminDeleteProduct: (id: string) =>
     request(`/admin/products/${id}`, { method: 'DELETE' }),
+
+  // -------------------------------------------------------------- Meu transporte (Custo zero)
+  expensesList: (month: number, year: number) =>
+    request<CashflowResponse>(`/served-parents/expenses?month=${month}&year=${year}`),
+  expensesCreate: (body: {
+    category: ExpenseCategory;
+    description: string;
+    amountCents: number;
+    expenseDate: string;
+  }) =>
+    request('/served-parents/expenses', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  expensesDelete: (id: string) =>
+    request(`/served-parents/expenses/${id}`, { method: 'DELETE' }),
+
+  documentAlertsList: () =>
+    request<DocumentAlertRow[]>('/served-parents/document-alerts'),
+  documentAlertsCreate: (body: {
+    type: TransportDocType;
+    label: string;
+    expiresAt: string;
+    notifyDaysBefore?: number;
+    notes?: string;
+  }) =>
+    request('/served-parents/document-alerts', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  documentAlertsDelete: (id: string) =>
+    request(`/served-parents/document-alerts/${id}`, { method: 'DELETE' }),
+
+  contractsRenew: (id: string) =>
+    request(`/served-parents/contracts/${id}/renew`, { method: 'POST' }),
+
+  dailyRouteGet: (date?: string) =>
+    request<DailyRouteResponse>(
+      `/served-parents/daily-route${date ? `?date=${encodeURIComponent(date)}` : ''}`,
+    ),
+  dailyRouteUpdateBoarding: (
+    parentId: string,
+    body: { date: string; boardingStatus: string | null },
+  ) =>
+    request(`/served-parents/daily-route/${parentId}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    }),
+
+  publicParentPortal: (token: string, date?: string) =>
+    publicRequest<PublicParentPortalResponse>(
+      `/public/parent-portal/${encodeURIComponent(token)}${date ? `?date=${encodeURIComponent(date)}` : ''}`,
+    ),
+  publicParentReportAbsence: (
+    token: string,
+    body: { date: string; absenceType: string | null; absenceNote?: string },
+  ) =>
+    publicRequest(`/public/parent-portal/${encodeURIComponent(token)}/absence`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
 };
 
 export { ApiError };

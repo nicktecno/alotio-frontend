@@ -14,6 +14,9 @@ const links = [
 
 const meuTransporteLinks = [
   { href: '/dashboard/meu-transporte', label: 'Meu transporte', icon: '🚐' },
+  { href: '/dashboard/meu-transporte/rota', label: 'Rota de hoje e ausências', icon: '🚌' },
+  { href: '/dashboard/meu-transporte/financeiro', label: 'Financeiro e despesas', icon: '📈' },
+  { href: '/dashboard/meu-transporte/documentos', label: 'Documentos da van', icon: '🛡️' },
   { href: '/dashboard/meu-transporte/mensalidades', label: 'Mensalidades e PIX', icon: '💸' },
   { href: '/dashboard/meu-transporte/dados', label: 'Dados e Chave PIX', icon: '📋' },
   { href: '/dashboard/meu-transporte/responsaveis', label: 'Responsáveis e recibos', icon: '👨‍👩‍👧' },

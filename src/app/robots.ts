@@ -14,6 +14,7 @@ export default function robots(): MetadataRoute.Robots {
           '/tios?*',
           '/contrato/',
           '/fatura/',
+          '/acompanhamento/',
           '/login',
           '/cadastro',
           '/cadastro-pai',

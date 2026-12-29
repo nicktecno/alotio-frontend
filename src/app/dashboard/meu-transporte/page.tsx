@@ -10,6 +10,27 @@ const sections: {
   icon: string;
 }[] = [
   {
+    href: '/dashboard/meu-transporte/rota',
+    title: 'Rota de hoje e ausências',
+    description:
+      'Veja quem avisou ausência, registre embarque/desembarque e envie o link de acompanhamento aos pais.',
+    icon: '🚌',
+  },
+  {
+    href: '/dashboard/meu-transporte/financeiro',
+    title: 'Financeiro e despesas',
+    description:
+      'Lance combustível, manutenção e custos da van e acompanhe seu lucro líquido mensal automático.',
+    icon: '📈',
+  },
+  {
+    href: '/dashboard/meu-transporte/documentos',
+    title: 'Documentos da van',
+    description:
+      'Controle validade de CNH, vistoria semestral, alvará e seguro com alertas gratuitos por e-mail.',
+    icon: '🛡️',
+  },
+  {
     href: '/dashboard/meu-transporte/mensalidades',
     title: 'Mensalidades e Cobrança PIX',
     description:

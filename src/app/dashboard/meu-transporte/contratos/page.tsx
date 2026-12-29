@@ -374,6 +374,21 @@ export default function MeuTransporteContratosPage() {
                   </button>
                   <button
                     type="button"
+                    className="text-emerald-700 underline text-left font-medium"
+                    onClick={async () => {
+                      try {
+                        await api.contractsRenew(c.id);
+                        toast.success('Contrato renovado por +1 ano em rascunho!');
+                        await load();
+                      } catch (err) {
+                        toast.error(err instanceof Error ? err.message : 'Erro ao renovar');
+                      }
+                    }}
+                  >
+                    Renovar (+1 ano)
+                  </button>
+                  <button
+                    type="button"
                     className="text-red-700 underline text-left font-medium"
                     onClick={() => {
                       setDeleteContractId(c.id);

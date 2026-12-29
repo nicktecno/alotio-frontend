@@ -16,6 +16,15 @@ import Loading from '@/components/Loading';
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd';
 import { syncTiosSearchUrl } from '@/lib/seo-search-url';
 import { neighborhoodSlug } from '@/lib/slug';
+import { lookupCep } from '@/lib/viacep';
+
+function normMatch(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .trim();
+}
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
 
@@ -59,6 +68,10 @@ export default function TiosSearchClient({
   const [loading, setLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const [locatingGeo, setLocatingGeo] = useState(false);
+  const [cepInput, setCepInput] = useState('');
+  const [loadingCep, setLoadingCep] = useState(false);
+  const [pendingCityName, setPendingCityName] = useState<string | null>(null);
+  const [pendingNeighborhoodName, setPendingNeighborhoodName] = useState<string | null>(null);
   const [pendingCityId, setPendingCityId] = useState<string | null>(null);
   const pendingCityIdRef = useRef<string | null>(null);
   pendingCityIdRef.current = pendingCityId;
@@ -289,6 +302,82 @@ export default function TiosSearchClient({
     );
   }, []);
 
+  /** Resolve cidade vinda do CEP quando as cidades do estado carregarem. */
+  useEffect(() => {
+    if (!pendingCityName || !selectedState || loadingCities) return;
+    const target = normMatch(pendingCityName);
+    const found =
+      cities.find((c) => normMatch(c.name) === target) ??
+      cities.find((c) => normMatch(c.name).includes(target));
+    setPendingCityName(null);
+    if (found) {
+      setSelectedCity(found.id);
+      setSelectedSchool('');
+      setSelectedNeighborhood('');
+      setTios([]);
+      setHasSearched(false);
+      setPage(1);
+      toast.success(`${found.name} encontrada pelo CEP — escolha a escola abaixo.`);
+    } else {
+      setPendingNeighborhoodName(null);
+      toast.error(
+        `Não há transportadores cadastrados em "${pendingCityName}". Escolha outra cidade na lista.`,
+      );
+    }
+  }, [pendingCityName, selectedState, cities, loadingCities]);
+
+  /** Pré-seleciona bairro vindo do CEP quando os bairros carregarem. */
+  useEffect(() => {
+    if (!pendingNeighborhoodName || !selectedCity || loadingNeighborhoods) return;
+    const target = normMatch(pendingNeighborhoodName);
+    const found =
+      neighborhoods.find((n) => normMatch(n.name) === target) ??
+      neighborhoods.find((n) => normMatch(n.name).includes(target));
+    setPendingNeighborhoodName(null);
+    if (found) {
+      setSelectedNeighborhood(found.id);
+    }
+  }, [pendingNeighborhoodName, selectedCity, neighborhoods, loadingNeighborhoods]);
+
+  const handleCepSearch = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      const digits = cepInput.replace(/\D/g, '');
+      if (digits.length !== 8) {
+        toast.error('Digite um CEP válido com 8 números.');
+        return;
+      }
+      setLoadingCep(true);
+      try {
+        const via = await lookupCep(digits);
+        if (!via) {
+          toast.error('CEP não encontrado.');
+          return;
+        }
+        const matchedState = states.find(
+          (s) => s.uf.toUpperCase() === via.uf.toUpperCase(),
+        );
+        if (!matchedState) {
+          toast(`Ainda não há transportadores cadastrados em ${via.uf}.`, { icon: '📍' });
+          return;
+        }
+        setPendingCityId(null);
+        setSelectedState(matchedState.id);
+        setSelectedCity('');
+        setSelectedSchool('');
+        setSelectedNeighborhood('');
+        setTios([]);
+        setHasSearched(false);
+        setPage(1);
+        setPendingCityName(via.localidade);
+        setPendingNeighborhoodName(via.bairro || null);
+      } finally {
+        setLoadingCep(false);
+      }
+    },
+    [cepInput, states],
+  );
+
   return (
     <div className="flex flex-col min-h-screen">
       <BreadcrumbJsonLd
@@ -311,24 +400,52 @@ export default function TiosSearchClient({
 
         {/* Filters */}
         <div className="bg-white rounded-xl border border-gray-200 p-6 mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5 pb-5 border-b border-gray-100">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5 pb-5 border-b border-gray-100">
             <p className="text-sm text-gray-600 max-w-xl leading-relaxed">
-              A localização preenche estado e cidade quando houver transportadores na região.
-              Depois escolha a escola.
+              Digite seu CEP ou use sua localização para preencher estado e cidade
+              automaticamente. Depois escolha a escola.
             </p>
-            <button
-              type="button"
-              onClick={useMyLocation}
-              disabled={locatingGeo || loadingStates}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {locatingGeo ? (
-                <span className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              ) : (
-                <MdMyLocation className="text-lg" aria-hidden />
-              )}
-              {locatingGeo ? 'Obtendo localização…' : 'Usar minha localização'}
-            </button>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+              <form onSubmit={handleCepSearch} className="flex items-center gap-2">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={9}
+                  value={cepInput}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, '').slice(0, 8);
+                    setCepInput(
+                      digits.length > 5
+                        ? `${digits.slice(0, 5)}-${digits.slice(5)}`
+                        : digits,
+                    );
+                  }}
+                  placeholder="Buscar por CEP (ex: 11045-001)"
+                  aria-label="Buscar por CEP"
+                  className="w-full sm:w-52 px-3 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={loadingCep || loadingStates}
+                  className="shrink-0 rounded-lg border border-primary bg-primary-50 px-3.5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-white transition disabled:opacity-50"
+                >
+                  {loadingCep ? 'Buscando…' : 'Buscar CEP'}
+                </button>
+              </form>
+              <button
+                type="button"
+                onClick={useMyLocation}
+                disabled={locatingGeo || loadingStates}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {locatingGeo ? (
+                  <span className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  <MdMyLocation className="text-lg" aria-hidden />
+                )}
+                {locatingGeo ? 'Obtendo localização…' : 'Usar minha localização'}
+              </button>
+            </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>

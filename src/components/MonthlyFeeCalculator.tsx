@@ -6,6 +6,7 @@ import {
   DEFAULT_PRICING_INPUTS,
   calculateMonthlyFee,
   formatBrl,
+  suggestRegionalMonthlyFee,
   type PricingInputs,
 } from '@/lib/pricing-calculator';
 import {
@@ -78,7 +79,44 @@ function formatPct(val: number | null | undefined): string {
   return `${val.toFixed(1).replace('.', ',')}%`;
 }
 
-function RegionalIncomePanel({ suggestedPerSeat }: { suggestedPerSeat: number }) {
+function isValidDisplayBairro(b: MarketIncomeBairro): boolean {
+  const trimmed = (b.nome ?? '').trim();
+  if (trimmed.length < 2) return false;
+  if (/^[0-9\s\-_./]+$/.test(trimmed)) return false;
+  if (/^[A-Z]{1,3}$/.test(trimmed)) return false;
+  if (/^[A-Z]{1,2}\s*[-./]?\s*\d{1,4}$/i.test(trimmed)) return false;
+  if (/^\d{1,4}\s*[-./]?\s*[A-Z]{1,2}$/i.test(trimmed)) return false;
+  const norm = trimmed
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+  const blocked = new Set([
+    'sem denominacao',
+    'area sem denominacao',
+    'nao informado',
+    'ignorado',
+    's/n',
+    's/d',
+    'zona rural',
+    'area rural',
+  ]);
+  if (blocked.has(norm)) return false;
+  if (/^(setor|quadra|lote|gleba|area|zona)\s+[a-z0-9\-./]{1,4}$/.test(norm)) {
+    return false;
+  }
+  return b.rendaPerCapitaMedia != null || b.rendaDomiciliarMedia != null;
+}
+
+function RegionalIncomePanel({
+  suggestedPerSeat,
+  breakEvenPerSeat,
+  onApplyMargin,
+}: {
+  suggestedPerSeat: number;
+  breakEvenPerSeat: number;
+  onApplyMargin: (marginPercent: number) => void;
+}) {
   const { data: states = [], isLoading: loadingStates } = useStates(false);
   const [selectedStateId, setSelectedStateId] = useState('');
   const [selectedCityId, setSelectedCityId] = useState('');
@@ -156,35 +194,40 @@ function RegionalIncomePanel({ suggestedPerSeat }: { suggestedPerSeat: number })
     loadIncome({ municipio: cityName, uf: selectedState.uf });
   };
 
-  const filteredBairros = useMemo(() => {
+  const validBairros = useMemo(() => {
     if (!incomeData?.bairros?.length) return [];
+    return incomeData.bairros.filter(isValidDisplayBairro);
+  }, [incomeData]);
+
+  const filteredBairros = useMemo(() => {
+    if (!validBairros.length) return [];
     const term = bairroFilter
       .normalize('NFD')
       .replace(/\p{M}/gu, '')
       .toLowerCase()
       .trim();
-    if (!term) return incomeData.bairros;
-    return incomeData.bairros.filter((b) =>
+    if (!term) return validBairros;
+    return validBairros.filter((b) =>
       b.nome
         .normalize('NFD')
         .replace(/\p{M}/gu, '')
         .toLowerCase()
         .includes(term),
     );
-  }, [incomeData, bairroFilter]);
+  }, [validBairros, bairroFilter]);
 
   const selectedBairro: MarketIncomeBairro | null = useMemo(() => {
-    if (!selectedBairroId || !incomeData) return null;
-    return incomeData.bairros.find((b) => b.id === selectedBairroId) ?? null;
-  }, [selectedBairroId, incomeData]);
+    if (!selectedBairroId) return null;
+    return validBairros.find((b) => b.id === selectedBairroId) ?? null;
+  }, [selectedBairroId, validBairros]);
 
   const top5Bairros = useMemo(() => {
-    if (!incomeData?.bairros?.length) return [];
-    return [...incomeData.bairros]
+    if (!validBairros.length) return [];
+    return [...validBairros]
       .filter((b) => b.rendaPerCapitaMedia != null && b.rendaPerCapitaMedia > 0)
       .sort((a, b) => (b.rendaPerCapitaMedia ?? 0) - (a.rendaPerCapitaMedia ?? 0))
       .slice(0, 5);
-  }, [incomeData]);
+  }, [validBairros]);
 
   const activeClasses: MarketIncomeClassesPct | null =
     selectedBairro?.classesPct ?? incomeData?.city.classesPct ?? null;
@@ -215,6 +258,16 @@ function RegionalIncomePanel({ suggestedPerSeat }: { suggestedPerSeat: number })
     if (!cityVal || !bVal || cityVal <= 0) return null;
     return ((bVal - cityVal) / cityVal) * 100;
   }, [incomeData, selectedBairro]);
+
+  const regionalSuggestion = useMemo(() => {
+    if (!incomeData) return null;
+    return suggestRegionalMonthlyFee({
+      rendaDomiciliarMedia: activeDomIncome,
+      rendaPerCapitaMedia: activePerCapita,
+      breakEvenPerSeat,
+      suggestedPerSeat,
+    });
+  }, [incomeData, activeDomIncome, activePerCapita, breakEvenPerSeat, suggestedPerSeat]);
 
   const thermometer = useMemo(() => {
     if (pctOfDom == null) return null;
@@ -508,6 +561,72 @@ function RegionalIncomePanel({ suggestedPerSeat }: { suggestedPerSeat: number })
             )}
           </div>
 
+          {/* Sugestão de mensalidade regional */}
+          {regionalSuggestion && (
+            <div className="rounded-2xl border-2 border-primary/25 bg-gradient-to-br from-primary-50 via-white to-secondary/5 p-5 sm:p-6 shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-primary-700">
+                    💡 Sugestão de mensalidade para {activeLabel}
+                  </p>
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    <span className="font-heading text-3xl sm:text-4xl font-extrabold text-primary-900">
+                      {formatBrl(regionalSuggestion.recommendedPrice)}
+                    </span>
+                    <span className="text-sm font-medium text-gray-500">/assento por mês</span>
+                  </div>
+                  <p className="text-sm font-bold text-gray-900">{regionalSuggestion.headline}</p>
+                  <p className="text-xs text-gray-600 leading-relaxed max-w-2xl">
+                    {regionalSuggestion.guidance}
+                  </p>
+                </div>
+
+                {Math.abs(regionalSuggestion.recommendedPrice - suggestedPerSeat) >= 5 &&
+                  breakEvenPerSeat > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => onApplyMargin(regionalSuggestion.impliedMarginPercent)}
+                      className="shrink-0 self-start sm:self-center rounded-xl bg-primary hover:bg-primary-600 text-white px-4 py-2.5 text-sm font-bold shadow-sm transition whitespace-nowrap"
+                    >
+                      Aplicar {formatBrl(regionalSuggestion.recommendedPrice)} na calculadora
+                    </button>
+                  )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                <div className="rounded-xl border border-gray-200 bg-white px-3.5 py-2.5">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-gray-500">
+                    Piso competitivo
+                  </p>
+                  <p className="font-heading text-lg font-bold text-gray-800 mt-0.5">
+                    {formatBrl(regionalSuggestion.marketMin)}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-secondary/35 bg-secondary/5 px-3.5 py-2.5">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-secondary-700">
+                    Referência regional
+                  </p>
+                  <p className="font-heading text-lg font-bold text-secondary-700 mt-0.5">
+                    {formatBrl(regionalSuggestion.marketIdeal)}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-primary/25 bg-primary-50/60 px-3.5 py-2.5">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-primary-700">
+                    Teto com diferenciais
+                  </p>
+                  <p className="font-heading text-lg font-bold text-primary-900 mt-0.5">
+                    {formatBrl(regionalSuggestion.marketMax)}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-gray-500">
+                Estimativa baseada na renda domiciliar do Censo 2022 cruzada com o seu custo por
+                assento.
+              </p>
+            </div>
+          )}
+
           {/* Termômetro da mensalidade */}
           {thermometer && (
             <div className={`rounded-xl border p-4 sm:p-5 ${thermometer.badgeClass}`}>
@@ -743,7 +862,7 @@ export default function MonthlyFeeCalculator({ variant = 'full' }: Props) {
             <input
               type="range"
               min={0}
-              max={60}
+              max={100}
               step={1}
               className="w-full accent-secondary"
               value={inputs.profitMarginPercent}
@@ -751,8 +870,8 @@ export default function MonthlyFeeCalculator({ variant = 'full' }: Props) {
             />
             <div className="flex justify-between text-xs text-gray-500 mt-1">
               <span>0%</span>
-              <span>30%</span>
-              <span>60%</span>
+              <span>50%</span>
+              <span>100%</span>
             </div>
           </Field>
 
@@ -823,7 +942,15 @@ export default function MonthlyFeeCalculator({ variant = 'full' }: Props) {
         </div>
       </div>
 
-      {!compact && <RegionalIncomePanel suggestedPerSeat={result.suggestedPerSeat} />}
+      {!compact && (
+        <RegionalIncomePanel
+          suggestedPerSeat={result.suggestedPerSeat}
+          breakEvenPerSeat={result.breakEvenPerSeat}
+          onApplyMargin={(marginPercent) =>
+            setInputs((prev) => ({ ...prev, profitMarginPercent: marginPercent }))
+          }
+        />
+      )}
     </div>
   );
 }

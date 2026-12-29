@@ -22,6 +22,7 @@ const DISALLOWED_AD_PREFIXES = [
   '/admin',
   '/lojista',
   '/fatura',
+  '/acompanhamento',
   '/contrato',
   '/contato',
   '/privacidade',
