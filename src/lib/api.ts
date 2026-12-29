@@ -193,6 +193,53 @@ async function authBlob(endpoint: string): Promise<Blob> {
   return res.blob();
 }
 
+export interface MarketIncomeClassesPct {
+  A: number;
+  B: number;
+  C: number;
+  D: number;
+  E: number;
+}
+
+export interface MarketIncomeBairro {
+  id: string;
+  tipo: 'bairro' | 'distrito';
+  nome: string;
+  domicilios: number | null;
+  moradores: number | null;
+  mediaMoradores: number | null;
+  rendaPerCapitaMedia: number | null;
+  rendaPerCapitaMediana: number | null;
+  rendaDomiciliarMedia: number | null;
+  rendaDomiciliarMediana: number | null;
+  rendaResponsavelMedia: number | null;
+  classesPct: MarketIncomeClassesPct | null;
+}
+
+export interface MarketIncomeCity {
+  nome: string;
+  uf: string;
+  ibge: string | null;
+  populacao: number | null;
+  domicilios: number | null;
+  mediaMoradores: number | null;
+  rendaPerCapitaMedia: number | null;
+  rendaPerCapitaMediana: number | null;
+  rendaDomiciliarMedia: number | null;
+  rendaDomiciliarMediana: number | null;
+  rendaResponsavelMedia: number | null;
+  criancasAdolescentesPct: number | null;
+  classesPct: MarketIncomeClassesPct | null;
+}
+
+export interface MarketIncomeResponse {
+  city: MarketIncomeCity;
+  granularidade: 'bairro' | 'distrito' | 'indisponivel';
+  aviso: string | null;
+  bairros: MarketIncomeBairro[];
+  fonte: string;
+}
+
 export const api = {
   // Auth
   register: (data: { email: string; password: string; role?: string }) =>
@@ -378,6 +425,14 @@ export const api = {
     return request(`/tios${qs ? `?${qs}` : ''}`);
   },
   getTioById: (id: string) => request(`/tios/${id}`),
+
+  getMarketIncome: (params: { cityId?: string; municipio?: string; uf?: string }) => {
+    const qs = new URLSearchParams();
+    if (params.cityId) qs.set('cityId', params.cityId);
+    if (params.municipio) qs.set('municipio', params.municipio);
+    if (params.uf) qs.set('uf', params.uf);
+    return publicRequest<MarketIncomeResponse>(`/market-income/city?${qs.toString()}`);
+  },
 
   requestReviewCode: (body: { profileId: string; email: string }) =>
     publicRequest<{ message: string }>('/reviews/request-code', {

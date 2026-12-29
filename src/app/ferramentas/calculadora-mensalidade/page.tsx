@@ -11,7 +11,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alotio.com.br';
 export const metadata: Metadata = {
   title: 'Calculadora de Mensalidade — Transporte Escolar | Alô Tio',
   description:
-    'Calcule quanto cobrar no transporte escolar: combustível, manutenção da van, seguro, monitor e margem de lucro. Simulador gratuito de mensalidade por assento para condutor escolar.',
+    'Calcule quanto cobrar no transporte escolar: combustível, manutenção da van, seguro, monitor, margem de lucro e renda per capita da cidade e do bairro (IBGE Censo 2022).',
   alternates: {
     canonical: `${siteUrl}/ferramentas/calculadora-mensalidade`,
   },
@@ -119,6 +119,7 @@ export default function CalculadoraMensalidadePage() {
               <li>Coloque o consumo da van em km/L e o preço atual do combustível.</li>
               <li>Inclua manutenção, seguro, monitor e outros custos fixos do mês.</li>
               <li>Defina quantos assentos estão ocupados e a margem de lucro desejada.</li>
+              <li>Selecione seu estado, cidade e bairro para consultar a renda per capita do IBGE (Censo 2022) e validar a aderência da mensalidade.</li>
               <li>Use o valor sugerido como referência ao negociar com as famílias.</li>
             </ol>
 
