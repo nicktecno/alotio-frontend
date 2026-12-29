@@ -467,36 +467,40 @@ function RegionalIncomePanel({
                   </span>
                 )}
               </div>
-              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-                <div className="rounded-lg bg-gray-50 p-3">
+              <dl
+                className={`grid gap-3 text-sm ${
+                  selectedBairro ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'
+                }`}
+              >
+                <div className="rounded-lg bg-gray-50 p-3 min-w-0">
                   <dt className="text-[11px] font-medium text-gray-500 uppercase tracking-wide">
                     Renda per capita média
                   </dt>
-                  <dd className="mt-1 font-heading text-lg font-bold text-primary-900">
+                  <dd className="mt-1 font-heading text-lg font-bold text-primary-900 tabular-nums">
                     {formatMoney(incomeData.city.rendaPerCapitaMedia)}
                   </dd>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-3">
+                <div className="rounded-lg bg-gray-50 p-3 min-w-0">
                   <dt className="text-[11px] font-medium text-gray-500 uppercase tracking-wide">
                     Renda per capita mediana
                   </dt>
-                  <dd className="mt-1 font-heading text-lg font-bold text-gray-800">
+                  <dd className="mt-1 font-heading text-lg font-bold text-gray-800 tabular-nums">
                     {formatMoney(incomeData.city.rendaPerCapitaMediana)}
                   </dd>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-3">
+                <div className="rounded-lg bg-gray-50 p-3 min-w-0">
                   <dt className="text-[11px] font-medium text-gray-500 uppercase tracking-wide">
                     Renda domiciliar média
                   </dt>
-                  <dd className="mt-1 font-heading text-lg font-bold text-secondary-700">
+                  <dd className="mt-1 font-heading text-lg font-bold text-secondary-700 tabular-nums">
                     {formatMoney(incomeData.city.rendaDomiciliarMedia)}
                   </dd>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-3">
+                <div className="rounded-lg bg-gray-50 p-3 min-w-0">
                   <dt className="text-[11px] font-medium text-gray-500 uppercase tracking-wide">
                     População
                   </dt>
-                  <dd className="mt-1 font-heading text-lg font-bold text-gray-800">
+                  <dd className="mt-1 font-heading text-lg font-bold text-gray-800 tabular-nums">
                     {formatInt(incomeData.city.populacao)}
                   </dd>
                 </div>
@@ -524,35 +528,35 @@ function RegionalIncomePanel({
                   )}
                 </div>
                 <dl className="grid grid-cols-2 gap-3 text-sm">
-                  <div className="rounded-lg bg-primary-50/70 p-3">
+                  <div className="rounded-lg bg-primary-50/70 p-3 min-w-0">
                     <dt className="text-[11px] font-medium text-gray-500 uppercase tracking-wide">
                       Renda per capita média
                     </dt>
-                    <dd className="mt-1 font-heading text-lg font-bold text-primary-900">
+                    <dd className="mt-1 font-heading text-lg font-bold text-primary-900 tabular-nums">
                       {formatMoney(selectedBairro.rendaPerCapitaMedia)}
                     </dd>
                   </div>
-                  <div className="rounded-lg bg-gray-50 p-3">
+                  <div className="rounded-lg bg-gray-50 p-3 min-w-0">
                     <dt className="text-[11px] font-medium text-gray-500 uppercase tracking-wide">
                       Renda per capita mediana
                     </dt>
-                    <dd className="mt-1 font-heading text-lg font-bold text-gray-800">
+                    <dd className="mt-1 font-heading text-lg font-bold text-gray-800 tabular-nums">
                       {formatMoney(selectedBairro.rendaPerCapitaMediana)}
                     </dd>
                   </div>
-                  <div className="rounded-lg bg-gray-50 p-3">
+                  <div className="rounded-lg bg-gray-50 p-3 min-w-0">
                     <dt className="text-[11px] font-medium text-gray-500 uppercase tracking-wide">
                       Renda domiciliar média
                     </dt>
-                    <dd className="mt-1 font-heading text-lg font-bold text-secondary-700">
+                    <dd className="mt-1 font-heading text-lg font-bold text-secondary-700 tabular-nums">
                       {formatMoney(selectedBairro.rendaDomiciliarMedia)}
                     </dd>
                   </div>
-                  <div className="rounded-lg bg-gray-50 p-3">
+                  <div className="rounded-lg bg-gray-50 p-3 min-w-0">
                     <dt className="text-[11px] font-medium text-gray-500 uppercase tracking-wide">
                       Moradores / Domicílios
                     </dt>
-                    <dd className="mt-1 text-sm font-bold text-gray-800">
+                    <dd className="mt-1 text-sm font-bold text-gray-800 tabular-nums">
                       {formatInt(selectedBairro.moradores)} / {formatInt(selectedBairro.domicilios)}
                     </dd>
                   </div>

@@ -71,10 +71,14 @@ export default function TiosSearchClient({
   const [cepInput, setCepInput] = useState('');
   const [loadingCep, setLoadingCep] = useState(false);
   const [pendingCityName, setPendingCityName] = useState<string | null>(null);
-  const [pendingNeighborhoodName, setPendingNeighborhoodName] = useState<string | null>(null);
+  const [pendingCepBairroLabel, setPendingCepBairroLabel] = useState<string | null>(null);
   const [pendingCityId, setPendingCityId] = useState<string | null>(null);
   const pendingCityIdRef = useRef<string | null>(null);
   pendingCityIdRef.current = pendingCityId;
+  const hydratedStateRef = useRef(false);
+  const hydratedCityRef = useRef(false);
+  const hydratedNeighborhoodRef = useRef(false);
+  const searchSeqRef = useRef(0);
 
   const { data: states = [], isLoading: loadingStates } = useStates(true);
   const { data: cities = [], isLoading: loadingCities } = useCities(selectedState || undefined, true);
@@ -89,7 +93,13 @@ export default function TiosSearchClient({
   const loadingSchools = loadingSchoolsData || loadingNeighborhoods;
 
   const handleStateChange = (value: string) => {
+    hydratedStateRef.current = true;
+    hydratedCityRef.current = true;
+    hydratedNeighborhoodRef.current = true;
+    searchSeqRef.current += 1;
+    setLoading(false);
     setPendingCityId(null);
+    setPendingCepBairroLabel(null);
     setSelectedState(value);
     setSelectedCity('');
     setSelectedSchool('');
@@ -100,7 +110,12 @@ export default function TiosSearchClient({
   };
 
   const handleCityChange = (value: string) => {
+    hydratedCityRef.current = true;
+    hydratedNeighborhoodRef.current = true;
+    searchSeqRef.current += 1;
+    setLoading(false);
     setPendingCityId(null);
+    setPendingCepBairroLabel(null);
     setSelectedCity(value);
     setSelectedSchool('');
     setSelectedNeighborhood('');
@@ -110,10 +125,15 @@ export default function TiosSearchClient({
   };
 
   const handleSchoolChange = (value: string) => {
+    hydratedStateRef.current = true;
+    hydratedCityRef.current = true;
+    hydratedNeighborhoodRef.current = true;
     setSelectedSchool(value);
     setSelectedNeighborhood('');
     setPage(1);
     if (!value) {
+      searchSeqRef.current += 1;
+      setLoading(false);
       setTios([]);
       setHasSearched(false);
     }
@@ -121,6 +141,7 @@ export default function TiosSearchClient({
 
   const search = useCallback(async () => {
     if (!selectedSchool) return;
+    const seq = ++searchSeqRef.current;
     setLoading(true);
     setHasSearched(true);
     const params: Record<string, string> = { page: String(page), limit: '12' };
@@ -130,10 +151,16 @@ export default function TiosSearchClient({
     if (selectedNeighborhood) params.neighborhoodId = selectedNeighborhood;
     if (searchName.trim()) params.name = searchName.trim();
 
-    const res = (await api.searchTios(params)) as PaginatedResponse<TioPublicView>;
-    setTios(res.data);
-    setTotalPages(res.totalPages);
-    setLoading(false);
+    try {
+      const res = (await api.searchTios(params)) as PaginatedResponse<TioPublicView>;
+      if (seq !== searchSeqRef.current) return;
+      setTios(res.data);
+      setTotalPages(res.totalPages);
+    } finally {
+      if (seq === searchSeqRef.current) {
+        setLoading(false);
+      }
+    }
   }, [page, selectedState, selectedCity, selectedSchool, selectedNeighborhood, searchName]);
 
   useEffect(() => {
@@ -187,32 +214,56 @@ export default function TiosSearchClient({
 
   /** Resolve ?uf=SP (ou sufixo -uf de ?cidade=sorocaba-sp) para stateId */
   useEffect(() => {
+    if (hydratedStateRef.current) return;
+    if (selectedState) {
+      hydratedStateRef.current = true;
+      return;
+    }
     const effectiveUf = spUf || (spCidade.match(/-([a-z]{2})$/i)?.[1] ?? '');
-    if (selectedState || loadingStates || !effectiveUf || states.length === 0) return;
+    if (loadingStates || !effectiveUf || states.length === 0) return;
     const match = states.find(
       (s) => s.uf.toLowerCase() === effectiveUf.toLowerCase(),
     );
-    if (match) setSelectedState(match.id);
+    if (match) {
+      hydratedStateRef.current = true;
+      setSelectedState(match.id);
+    }
   }, [states, loadingStates, spUf, spCidade, selectedState]);
 
   /** Resolve ?cidade=slug para cityId */
   useEffect(() => {
-    if (selectedCity || loadingCities || !spCidade || cities.length === 0) return;
+    if (hydratedCityRef.current) return;
+    if (selectedCity) {
+      hydratedCityRef.current = true;
+      return;
+    }
+    if (loadingCities || !spCidade || cities.length === 0) return;
     const norm = spCidade.toLowerCase();
     const match = cities.find(
       (c) => c.slug === norm || c.slug.startsWith(`${norm}-`),
     );
-    if (match) setSelectedCity(match.id);
+    if (match) {
+      hydratedCityRef.current = true;
+      setSelectedCity(match.id);
+    }
   }, [cities, loadingCities, spCidade, selectedCity]);
 
   /** Resolve ?bairro=slug para neighborhoodId */
   useEffect(() => {
-    if (selectedNeighborhood || loadingNeighborhoods || !spNeighborhood || neighborhoods.length === 0) return;
+    if (hydratedNeighborhoodRef.current) return;
+    if (selectedNeighborhood) {
+      hydratedNeighborhoodRef.current = true;
+      return;
+    }
+    if (loadingNeighborhoods || !spNeighborhood || neighborhoods.length === 0) return;
     const norm = spNeighborhood.toLowerCase();
     const match = neighborhoods.find(
       (n) => neighborhoodSlug(n.name) === norm,
     );
-    if (match) setSelectedNeighborhood(match.id);
+    if (match) {
+      hydratedNeighborhoodRef.current = true;
+      setSelectedNeighborhood(match.id);
+    }
   }, [neighborhoods, loadingNeighborhoods, spNeighborhood, selectedNeighborhood]);
 
   /** URL compartilhável — replaceState (sem round-trip ao server / Vercel). */
@@ -260,7 +311,13 @@ export default function TiosSearchClient({
             pos.coords.longitude,
             true,
           );
+          hydratedStateRef.current = true;
+          hydratedCityRef.current = true;
+          hydratedNeighborhoodRef.current = true;
+          searchSeqRef.current += 1;
+          setLoading(false);
           setPendingCityId(null);
+          setPendingCepBairroLabel(null);
           setSelectedState(res.stateId);
           setSelectedCity('');
           setSelectedSchool('');
@@ -309,7 +366,9 @@ export default function TiosSearchClient({
     const found =
       cities.find((c) => normMatch(c.name) === target) ??
       cities.find((c) => normMatch(c.name).includes(target));
+    const bairroLabel = pendingCepBairroLabel;
     setPendingCityName(null);
+    setPendingCepBairroLabel(null);
     if (found) {
       setSelectedCity(found.id);
       setSelectedSchool('');
@@ -317,27 +376,15 @@ export default function TiosSearchClient({
       setTios([]);
       setHasSearched(false);
       setPage(1);
-      toast.success(`${found.name} encontrada pelo CEP — escolha a escola abaixo.`);
+      toast.success(
+        `${found.name}${bairroLabel ? ` (bairro ${bairroLabel})` : ''} encontrada pelo CEP — escolha a escola abaixo.`,
+      );
     } else {
-      setPendingNeighborhoodName(null);
       toast.error(
         `Não há transportadores cadastrados em "${pendingCityName}". Escolha outra cidade na lista.`,
       );
     }
-  }, [pendingCityName, selectedState, cities, loadingCities]);
-
-  /** Pré-seleciona bairro vindo do CEP quando os bairros carregarem. */
-  useEffect(() => {
-    if (!pendingNeighborhoodName || !selectedCity || loadingNeighborhoods) return;
-    const target = normMatch(pendingNeighborhoodName);
-    const found =
-      neighborhoods.find((n) => normMatch(n.name) === target) ??
-      neighborhoods.find((n) => normMatch(n.name).includes(target));
-    setPendingNeighborhoodName(null);
-    if (found) {
-      setSelectedNeighborhood(found.id);
-    }
-  }, [pendingNeighborhoodName, selectedCity, neighborhoods, loadingNeighborhoods]);
+  }, [pendingCityName, pendingCepBairroLabel, selectedState, cities, loadingCities]);
 
   const handleCepSearch = useCallback(
     async (e: React.FormEvent) => {
@@ -361,6 +408,11 @@ export default function TiosSearchClient({
           toast(`Ainda não há transportadores cadastrados em ${via.uf}.`, { icon: '📍' });
           return;
         }
+        hydratedStateRef.current = true;
+        hydratedCityRef.current = true;
+        hydratedNeighborhoodRef.current = true;
+        searchSeqRef.current += 1;
+        setLoading(false);
         setPendingCityId(null);
         setSelectedState(matchedState.id);
         setSelectedCity('');
@@ -370,7 +422,7 @@ export default function TiosSearchClient({
         setHasSearched(false);
         setPage(1);
         setPendingCityName(via.localidade);
-        setPendingNeighborhoodName(via.bairro || null);
+        setPendingCepBairroLabel(via.bairro || null);
       } finally {
         setLoadingCep(false);
       }
@@ -650,8 +702,26 @@ export default function TiosSearchClient({
         {loading ? (
           <Loading />
         ) : hasSearched && tios.length === 0 ? (
-          <div className="text-center py-16">
-            <p className="text-gray-500 text-lg">Nenhum transportador encontrado para esta escola.</p>
+          <div className="text-center py-16 space-y-4">
+            <p className="text-gray-500 text-lg">
+              {selectedNeighborhood || searchName.trim()
+                ? 'Nenhum transportador encontrado para esta escola com os filtros de bairro/nome atuais.'
+                : 'Nenhum transportador encontrado para esta escola.'}
+            </p>
+            {(selectedNeighborhood || searchName.trim()) && (
+              <button
+                type="button"
+                onClick={() => {
+                  hydratedNeighborhoodRef.current = true;
+                  setSelectedNeighborhood('');
+                  setSearchName('');
+                  setPage(1);
+                }}
+                className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-95 transition"
+              >
+                Ver todos os transportadores desta escola
+              </button>
+            )}
           </div>
         ) : tios.length > 0 ? (
           <>
